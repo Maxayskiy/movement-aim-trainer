@@ -133,7 +133,7 @@ func test_respawn_clears_bhop_stats() -> void:
 
 
 func test_perf_lines_fill_in() -> void:
-	await wait_seconds(0.3)
+	await wait_until(func() -> bool: return _overlay.sampler.has_sample, 1.0)
 	var stats: String = _stats().text
 	# Whole numbers for rates, 2 decimals plus "ms" for times.
 	var patterns: Dictionary[String, String] = {
