@@ -1,6 +1,6 @@
 # check.ps1 fails at random in gdformat or gdlint (gdtoolkit crash)
 Issue: #32
-Status: approved (2026-11-27)
+Status: closed, no tool change: cause was CPU instability, fixed in hardware (2026-11-30)
 
 Bug. check.ps1 sometimes fails at the format or lint step on code that is valid and already formatted. The same tree passes on the next run. It fails closed (never a false pass), but it costs reruns and makes agents chase errors that aren't there.
 
@@ -20,6 +20,34 @@ How it works today:
 - A crash and a real finding both exit non-zero. Only the text differs: a crash prints `Traceback (most recent call last):`.
 
 Suspects, not checked: Python hash randomisation (`PYTHONHASHSEED`) changing set order inside lark or gdtoolkit; Python 3.14 (newer than gdtoolkit 4.5.0 was released against; 3.12+ changed recursion limits); deep nesting in one of our files.
+
+## Findings
+
+Fixes A–D were not built: the cause was CPU instability, not gdtoolkit or Python.
+
+Earlier crash counts (2026-11-27, failures / runs; gdtoolkit 4.5.0 and Python 3.14.4 unless noted):
+
+| Run | Failures |
+|---|---|
+| gdformat, seeds 0-49 | 0/50 |
+| gdlint, seeds 0-49 | 0/50 |
+| gdformat, no fixed seed | 7/200 |
+| gdformat, `PYTHONHASHSEED=0` | 7/300 |
+| gdformat, `regex` 2026.9.29 | 10/300 |
+| gdformat, lark grammar cache off | 11/300 |
+| gdformat, PyYAML C extension blocked | 9/300 |
+| gdformat, Python 3.13.17 | 13/300 |
+| Stdlib-only deterministic script | 71/300 |
+
+The stdlib-only script's successful runs also printed 23 different answers to one fixed calculation. Most gdformat crashes had no Python traceback (access violation or fatal interpreter error).
+
+Clean numbers after the hardware fix (2026-11-30):
+- gdformat: 0/100 failures.
+- gdlint: 0/100 failures.
+- CPU stress script: 0/300 failures, all answers identical.
+- check.ps1: passed twice in a row after `2d2f824`.
+
+Test fix `2d2f824`: `test_perf_lines_fill_in` waited a fixed 0.3 s, but the overlay needs 0.25 s of frames and its first frame starts about 57 ms late, so it failed every run. It now waits for the first perf sample (1.0 s timeout). Asserts are unchanged.
 
 ## Behaviour
 
