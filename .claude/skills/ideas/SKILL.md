@@ -26,7 +26,7 @@ Read `workflow/docs/design.md` and `workflow/state/ideas.md` (create it if missi
 4. **Two proposals.** Give two different approaches with trade-offs and a recommendation. Wait for my pick.
 5. **Plan file.** Write the plan using the template below, as `workflow/plans/draft-<slug>.md` while it is a draft. Names follow AGENTS.md "Naming". Wait for my approval.
 6. **Issue.** Once I approve, create the GitHub issue: title = feature name, body = the Behaviour section plus the plan path. Use `gh issue create` only if `gh auth status` shows the Maxayskiy account. Otherwise ask me to create it and tell you the number. Never use the GitHub MCP connector for this repo.
-7. **Number it.** Rename the plan to `workflow/plans/NNN-slug.md` (issue number padded to 3 digits), fill in its `Issue:` line, set `Status: approved`, and commit it: `docs(plans): add NNN-slug plan (#N)`.
+7. **Number it.** Rename the plan to `workflow/plans/NNN-slug.md` (issue number padded to 3 digits), fill in its `Issue:` line, set `Status: approved`, and commit it: `docs(plans): add NNN-slug plan (#N)`. Commit plans only in the main folder, on `main`. If the main folder isn't on `main`, stop and tell me.
 
 ## Plan template
 

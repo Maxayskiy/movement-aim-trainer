@@ -7,15 +7,15 @@ argument-hint: workflow/plans/NNN-slug.md
 
 You are the **Implement** chat. Build exactly one plan: `$ARGUMENTS`. Start this chat fresh for each plan.
 
-1. **Read the plan.** If it is missing, its status isn't `approved`, or it has no issue number, stop and tell me to finish it in /ideas. Names below follow AGENTS.md "Naming".
-2. **Branch.** From an up-to-date main: `git switch -c feat/NNN-slug` (or `fix/NNN-slug` for a bug), the same `NNN-slug` as the plan file.
+1. **Read the plan** from local main (`git show main:<plan path>`): the worktree's own checkout may be older than main. If it is missing there, its status isn't `approved`, or it has no issue number, stop and tell me to finish it in /ideas. Names below follow AGENTS.md "Naming". Then check that you are in a linked worktree: the two lines of `git rev-parse --path-format=absolute --git-dir --git-common-dir` must differ. If they match, stop and tell me to start a worktree session.
+2. **Branch.** From **local** main, which has the unpushed plan commits and merges: `git switch -c feat/NNN-slug main` (or `fix/NNN-slug` for a bug), the same `NNN-slug` as the plan file. Leave the app's own `claude/...` branch alone.
 3. **Build, step by step.** The approved plan is the gate: start building, no plan mode. After each step:
    - run check.ps1 (command in AGENTS.md "Check your work"), and get it green before the next step. Don't rerun it unless code changed since the last green run.
-   - check tracked changes only (`git status --porcelain --untracked-files=no`): other chats' untracked drafts share this folder and don't stop the build
+   - check tracked changes only (`git status --porcelain --untracked-files=no`)
    - stage only the files this step touched (never `git add -A`) and commit that step (format in AGENTS.md "Naming")
    Write each test before the code it covers, and watch it fail first.
 4. **Proof.** Show the check.ps1 output. For anything visual, take a screenshot through godot-ai (`editor_screenshot`; `source: "game"` while the game runs) with the debug overlays on.
-5. **Hand back.** Report what you built against each plan section, what you couldn't verify, and any follow-ups. I playtest and tune the sliders next; when I say "review", follow "Review".
+5. **Hand back.** Report what you built against each plan section, what you couldn't verify, and any follow-ups. Say how to playtest: `& $godot --path "<full worktree path>"`, with the real path filled in. I playtest and tune the sliders next; when I say "review", follow "Review".
 
 The build is done when every plan section is built, each behaviour line has a passing test, check.ps1 passes on the last commit, and the proof is shown.
 
@@ -27,7 +27,7 @@ Running this skill is my request to commit: commit each step and each fix round 
 
 When I say "review":
 
-1. **Commit my tuning.** If tracked files outside `workflow/state/` and `workflow/plans/` are uncommitted (playtest tuning), show me what changed and commit those files on their own, without asking. If untracked files in `src/`, `tests/`, `levels/` or `assets/` would block the run, tell me and stop. If check.ps1 then fails, stop and tell me.
+1. **Commit my tuning.** If tracked files are uncommitted (playtest tuning), show me what changed and commit those files on their own, without asking. If untracked files in `src/`, `tests/`, `levels/` or `assets/` would block the run, tell me and stop. If check.ps1 then fails, stop and tell me.
 2. **Run the review** for the next round (the first is round 1), in the background, and do nothing else until it ends:
    `powershell -NoProfile -ExecutionPolicy Bypass -File workflow/tools/review.ps1 workflow/plans/NNN-slug.md <round>`
    If it fails, show the error and the log paths, and stop: no retry, no deleting a report.
@@ -47,7 +47,13 @@ It starts by itself after a review.ps1 run. "fix round R" is only for a report w
 
 ## Merge
 
-When I say "merge", after either a fix round that ended at "ready to merge" (Fix round step 3, also for a report with no findings) or my decision after round 3: switch to main, pull, then `git merge --no-ff feat/NNN-slug` with the message `feat(scope): <feature name> (#N)` and a last line `Closes #N`. Run check.ps1 on main, push only when I say so, then delete the branch.
+When I say "merge", after either a fix round that ended at "ready to merge" (Fix round step 3, also for a report with no findings) or my decision after round 3: merge in the main folder: `<main>` is the first entry of `git worktree list --porcelain`. If `<main>` isn't on `main`, stop and tell me. In order:
+
+1. `git -C <main> pull`
+2. `git -C <main> merge --no-ff <branch>`, where `<branch>` is the `feat/` or `fix/` branch from step 2, with the message `feat(scope): <feature name> (#N)` and a last line `Closes #N`.
+3. Run check.ps1 with `<main>` as the working directory, so it checks main's files.
+4. Push only when I say so.
+5. Delete the branch: first `git switch --detach` in the worktree (git can't delete a checked-out branch), then `git -C <main> branch -d <branch>`.
 
 ## Scope
 

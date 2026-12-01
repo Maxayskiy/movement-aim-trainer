@@ -51,9 +51,9 @@ function Find-Codex {
     $found[0].FullName
 }
 
-# The tree as Codex may not change it. Ideas writes plans and state during a run.
+# The whole tree. Codex may only add its report.
 function Get-TreeStatus {
-    Invoke-Git status --porcelain --untracked-files=all -- . ':(exclude)workflow/plans' ':(exclude)workflow/state'
+    Invoke-Git status --porcelain --untracked-files=all
 }
 
 # 1. Everything that can fail fast.
@@ -75,7 +75,7 @@ if ([int]$Round -gt 1) {
     $previous = "workflow/reviews/$slug-r$([int]$Round - 1).md"
     if (-not (Test-Path -LiteralPath $previous)) { Fail "previous report is missing: $previous" }
 }
-$dirty = @(Invoke-Git status --porcelain --untracked-files=no -- . ':(exclude)workflow/state' ':(exclude)workflow/plans')
+$dirty = @(Invoke-Git status --porcelain --untracked-files=no)
 if ($dirty.Count -gt 0) { Fail ("uncommitted changes:`n" + ($dirty -join "`n")) }
 
 # 2. check.ps1 must be green on this commit.
