@@ -15,7 +15,7 @@ You are the **Implement** chat. Build exactly one plan: `$ARGUMENTS`. Start this
    - stage only the files this step touched (never `git add -A`) and commit that step (format in AGENTS.md "Naming")
    Write each test before the code it covers, and watch it fail first.
 4. **Proof.** Show the check.ps1 output. For anything visual, take a screenshot through godot-ai (`editor_screenshot`; `source: "game"` while the game runs) with the debug overlays on.
-5. **Hand back.** Report what you built against each plan section, what you couldn't verify, and any follow-ups. I playtest and tune the sliders next. Then review happens in a fresh Codex chat (or a fresh /review chat), which writes `workflow/reviews/NNN-slug-r<round>.md`.
+5. **Hand back.** Report what you built against each plan section, what you couldn't verify, and any follow-ups. I playtest and tune the sliders next; when I say "review", follow "Review".
 
 The build is done when every plan section is built, each behaviour line has a passing test, check.ps1 passes on the last commit, and the proof is shown.
 
@@ -23,19 +23,31 @@ The build is done when every plan section is built, each behaviour line has a pa
 
 Running this skill is my request to commit: commit each step and each fix round without asking. Don't ask about or offer to push or open a pull request, including as a button. We merge locally (see Merge). After the build, the next steps are my playtest, then review.
 
+## Review
+
+When I say "review":
+
+1. **Commit my tuning.** If tracked files outside `workflow/state/` and `workflow/plans/` are uncommitted (playtest tuning), show me what changed and commit those files on their own, without asking. If untracked files in `src/`, `tests/`, `levels/` or `assets/` would block the run, tell me and stop. If check.ps1 then fails, stop and tell me.
+2. **Run the review** for the next round (the first is round 1), in the background, and do nothing else until it ends:
+   `powershell -NoProfile -ExecutionPolicy Bypass -File workflow/tools/review.ps1 workflow/plans/NNN-slug.md <round>`
+   If it fails, show the error and the log paths, and stop: no retry, no deleting a report.
+3. **Link the raw report** (`workflow/reviews/NNN-slug-r<round>.md`), then continue with the fix round.
+
 ## Fix round
 
-When I say "fix round R" (after a review wrote `workflow/reviews/NNN-slug-rR.md`):
+It starts by itself after a review.ps1 run. "fix round R" is only for a report written by a manual Codex or /review chat.
 
-1. **Filter.** Run the `review-filter` subagent on the report. Append its "Filter result" section to the report file.
-2. **Show me** the kept findings, plus every minor item in one line each, and wait for my OK. I may drop more or promote a minor one. Minor items get no code or test changes.
-3. **Fix** each kept finding, test first where it is a bug, running check.ps1 after each fix.
-4. **Commit** the fixes together with the review report: `fix(scope): address review rR (#N)`.
-5. **Hand back:** what you fixed, and that round R+1 is next. After round 3, list what is still open for me to decide instead.
+1. **Filter.** Run the `review-filter` subagent on the report. Append its "Filter result" section to the report file. Skip this if the report has no findings.
+2. **Show me** the kept findings and every minor item, one line each, with a link to the report, and **wait for my OK**. I may drop or promote items. Minor items get no code or test changes. If the report has no findings and no minor items, say so and don't wait.
+3. **Nothing to fix** (no findings, or none left after the filter and my OK): commit the report as `docs(scope): add review rR report (#N)` and stop at "ready to merge", even if the report says to run another round.
+4. **Fix** otherwise: fix each kept finding, test first where it is a bug, running check.ps1 after each fix. Commit the fixes together with the report: `fix(scope): address review rR (#N)`.
+5. **Disputed.** If you think a kept finding is wrong, or fixing it needs a plan change, stop and ask me before the next round. Test changes still need my approval.
+6. **Next round.** In rounds 1 and 2, after the commit, run round R+1 by yourself (Review steps 2 and 3). Each round waits for my OK again.
+7. **Round 3** is fixed the same way. Then stop and list what is still open for me. There is no round 4.
 
 ## Merge
 
-When I say "merge" (the last review said "ready to merge"): switch to main, pull, then `git merge --no-ff feat/NNN-slug` with the message `feat(scope): <feature name> (#N)` and a last line `Closes #N`. Run check.ps1 on main, push only when I say so, then delete the branch.
+When I say "merge", after either a fix round that ended at "ready to merge" (Fix round step 3, also for a report with no findings) or my decision after round 3: switch to main, pull, then `git merge --no-ff feat/NNN-slug` with the message `feat(scope): <feature name> (#N)` and a last line `Closes #N`. Run check.ps1 on main, push only when I say so, then delete the branch.
 
 ## Scope
 

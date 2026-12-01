@@ -10,11 +10,14 @@ Inputs: the plan file (`workflow/plans/NNN-slug.md`; names follow AGENTS.md "Nam
 ## 1. Gather
 - Read the plan, `AGENTS.md` and `workflow/REVIEW.md`.
 - Record the commit you review: `git rev-parse HEAD`.
+- Before testing, confirm that no tracked file outside `workflow/state/` and `workflow/plans/` has an uncommitted change, that the reviewed plan is committed, and that `HEAD` is the commit under review. If not, say so and stop.
 - **Round 1:** the change is `git diff main...HEAD` (and `git log main..HEAD --oneline`).
 - **Round 2 and 3:** read the previous report `workflow/reviews/NNN-slug-r<N-1>.md`, including its "Filter result" section. Review only `git diff <its reviewed commit>..HEAD`. Check that each kept finding was fixed. Don't re-flag code the earlier rounds already reviewed unless the new diff changed it.
 
 ## 2. Run the checks
 Run check.ps1 (command in AGENTS.md "Check your work") and note the result. If it can't run (for example a sandbox blocks Godot), say so in the report instead of guessing.
+
+If the request gives a check.ps1 result for this commit, record it in the report and don't rerun format or lint. Run only the Godot steps: import, typecheck and both GUT runs.
 
 ## 3. Review
 Go through the diff against every plan section and every "Flag" rule in workflow/REVIEW.md. Trace each change to its callers. Check that each behaviour line in the plan has a test that would go red if the behaviour broke.
