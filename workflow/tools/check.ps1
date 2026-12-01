@@ -55,6 +55,17 @@ if (-not (Test-Path $godot)) { Write-Host "Godot not found at $godot (set `$env:
 $reinstallHint = 'Run: py -3 -m venv .venv; .venv\Scripts\python -m pip install -r workflow/tools/requirements.txt'
 if (-not (Test-Path "$venv\gdformat.exe")) { Write-Host "gdtoolkit missing. $reinstallHint"; Fail 'setup' }
 
+# LFS files that are still pointers (marked '-') break the run: fail before Import rewrites anything.
+$lfsFiles = @(git lfs ls-files 2>$null)
+if ($LASTEXITCODE -ne 0) { Write-Host '`git lfs ls-files` failed (is git-lfs installed?)'; Fail 'setup' }
+$lfsPointers = @($lfsFiles | Where-Object { $_ -match '^\S+ - ' } | ForEach-Object { $_ -replace '^\S+ - ', '' })
+if ($lfsPointers.Count -gt 0) {
+    Write-Host "$($lfsPointers.Count) LFS file(s) are pointers, not real files. First 5:"
+    $lfsPointers | Select-Object -First 5 | ForEach-Object { Write-Host "  $_" }
+    Write-Host 'Fix: git lfs checkout (if that leaves pointers, the cache lacks them: git lfs pull)'
+    Fail 'setup'
+}
+
 $gdFiles = @(Get-ChildItem $codeDirs -Recurse -Filter *.gd -File | ForEach-Object { $_.FullName })
 
 # 1. Format: code must already be formatted (the edit hook does this).

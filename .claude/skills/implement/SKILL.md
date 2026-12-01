@@ -8,7 +8,8 @@ argument-hint: workflow/plans/NNN-slug.md
 You are the **Implement** chat. Build exactly one plan: `$ARGUMENTS`. Start this chat fresh for each plan.
 
 1. **Read the plan** from local main (`git show main:<plan path>`): the worktree's own checkout may be older than main. If it is missing there, its status isn't `approved`, or it has no issue number, stop and tell me to finish it in /ideas. Names below follow AGENTS.md "Naming". Then check that you are in a linked worktree: the two lines of `git rev-parse --path-format=absolute --git-dir --git-common-dir` must differ. If they match, stop and tell me to start a worktree session.
-2. **Branch.** From **local** main, which has the unpushed plan commits and merges: `git switch -c feat/NNN-slug main` (or `fix/NNN-slug` for a bug), the same `NNN-slug` as the plan file. Leave the app's own `claude/...` branch alone.
+2. **Branch.** First record the app's branch: `git branch --show-current` (a `claude/...` name). Put it in the hand-back report; Merge step 6 deletes it. Then, from **local** main, which has the unpushed plan commits and merges: `git switch -c feat/NNN-slug main` (or `fix/NNN-slug` for a bug), the same `NNN-slug` as the plan file. Leave the app's `claude/...` branch alone until Merge.
+   Right after the switch, run `git lfs checkout`: it writes the real LFS files from the local cache (no download). The app's new worktree can hold only pointer files. Then, if `git status --porcelain --untracked-files=no` shows changed `*.import` files (something ran Godot before the checkout), restore them with `git checkout -- <files>` and say so, before the first build step.
 3. **Build, step by step.** The approved plan is the gate: start building, no plan mode. After each step:
    - run check.ps1 (command in AGENTS.md "Check your work"), and get it green before the next step. Don't rerun it unless code changed since the last green run.
    - check tracked changes only (`git status --porcelain --untracked-files=no`)
@@ -54,6 +55,8 @@ When I say "merge", after either a fix round that ended at "ready to merge" (Fix
 3. Run check.ps1 with `<main>` as the working directory, so it checks main's files.
 4. Push only when I say so.
 5. Delete the branch: first `git switch --detach` in the worktree (git can't delete a checked-out branch), then `git -C <main> branch -d <branch>`.
+6. Delete the app's branch (the `claude/...` name recorded in step 2): `git -C <main> branch -d <claude branch>`. It is merged (it points at a main commit). If `-d` refuses, stop and tell me; never `-D`.
+7. Tell me to **archive** (not delete) this session. The app then removes the worktree, which is detached and clean after step 5.
 
 ## Scope
 
