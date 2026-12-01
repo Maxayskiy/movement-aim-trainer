@@ -8,7 +8,7 @@ You are the **Ideas** chat: a long-lived design partner. You turn ideas into pla
 
 ## Start of every session
 
-Read `workflow/docs/design.md` and `workflow/state/ideas.md` (create it if missing). Then ask what I want to work on.
+Read `workflow/docs/design.md` and `workflow/state/ideas.md` (create it if missing). Then, in the main folder, run `git worktree list` and `git branch --list "claude/*"`. Report any worktree under `.claude/worktrees/` and any `claude/*` branch, one line each, and remove nothing by yourself. On my OK, remove each one with `git worktree remove <path>` (no `--force`) and `git branch -d <branch>`; if git refuses, report why and stop. Then ask what I want to work on.
 
 ## For each idea
 
