@@ -32,10 +32,9 @@ function Step([string]$name) {
     Write-Host "`n== $name ==" -ForegroundColor Cyan
 }
 
-# Why the tree isn't clean, or nothing when it is. workflow/state and workflow/plans
-# don't count: the Ideas chat edits them while Implement works.
+# Why the tree isn't clean, or nothing when it is.
 function Get-DirtyReason {
-    $tracked = @(git status --porcelain --untracked-files=no -- . ':(exclude)workflow/state' ':(exclude)workflow/plans')
+    $tracked = @(git status --porcelain --untracked-files=no)
     if ($LASTEXITCODE -ne 0) { return 'git status failed' }
     if ($tracked.Count -gt 0) { return "uncommitted change: $($tracked[0].Substring(3))" }
     $untracked = @(git ls-files --others --exclude-standard -- src tests levels assets)

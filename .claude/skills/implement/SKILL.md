@@ -27,7 +27,7 @@ Running this skill is my request to commit: commit each step and each fix round 
 
 When I say "review":
 
-1. **Commit my tuning.** If tracked files outside `workflow/state/` and `workflow/plans/` are uncommitted (playtest tuning), show me what changed and commit those files on their own, without asking. If untracked files in `src/`, `tests/`, `levels/` or `assets/` would block the run, tell me and stop. If check.ps1 then fails, stop and tell me.
+1. **Commit my tuning.** If tracked files are uncommitted (playtest tuning), show me what changed and commit those files on their own, without asking. If untracked files in `src/`, `tests/`, `levels/` or `assets/` would block the run, tell me and stop. If check.ps1 then fails, stop and tell me.
 2. **Run the review** for the next round (the first is round 1), in the background, and do nothing else until it ends:
    `powershell -NoProfile -ExecutionPolicy Bypass -File workflow/tools/review.ps1 workflow/plans/NNN-slug.md <round>`
    If it fails, show the error and the log paths, and stop: no retry, no deleting a report.
