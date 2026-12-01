@@ -2,7 +2,7 @@
 Issue: #37
 Status: approved
 
-Plan 028 changes 3, 5 and 9 (`workflow/plans/028-agent-efficiency.md`). Tooling only, about half a day. The Implement chat runs in a worktree session, so its own proof run is the worktree test.
+Plan 028 changes 3, 5 and 9 (`workflow/plans/028-agent-efficiency.md`), plus automatic worktree removal after a merge (added 2026-12-01, follow-up to #35 and #36). Tooling only, about half a day. The Implement chat runs in a worktree session, so its own proof run is the worktree test.
 
 ## Behaviour
 
@@ -24,12 +24,25 @@ Today proof screenshots go through godot-ai `editor_screenshot`, which needs the
 ### Change 9: review-filter on a faster model
 10. `.claude/agents/review-filter.md` gets `model: sonnet` in its front matter, kept only if the comparison under "How to test" passes. Otherwise the line is not committed, and the hand-back says why.
 
+### Worktree removal after merge (no owner OK)
+Today /implement Merge step 7 tells the owner to archive the session so the app removes the worktree. Archiving doesn't remove it: `.claude/worktrees/worktree-fixes-e5f744` from #36 is still there.
+
+11. /implement Merge, after the branch deletes (steps 5 and 6): the chat removes its own worktree without asking, only if both hold:
+    - it is clean: `git -C <worktree> status --porcelain` is empty (ignored files such as `.godot/` don't count);
+    - its HEAD is merged into main: `git -C <main> merge-base --is-ancestor <worktree HEAD> main` exits 0.
+    Then `git -C <main> worktree remove <worktree path>`, then `git -C <main> worktree prune`. If either check fails, stop and tell the owner what is dirty or unmerged. Never `--force`.
+12. If Windows refuses the removal because a process still has the folder open (the session's own shell, or a Godot editor on the worktree), the chat reports the error and goes on to the next step. It doesn't retry with `--force`. The /ideas fallback (13) removes it later.
+13. /ideas start-up: for each worktree under `.claude/worktrees/`, it removes the clean ones whose HEAD is merged into main (same two checks and commands as 11) without asking, and reports each one removed in one line. It asks only about worktrees that are dirty or unmerged, as today. A refusal from Windows is reported, not retried. The `claude/*` branch part of start-up stays as it is.
+14. Merge step 7 text is corrected: archiving the session doesn't remove the worktree; step 11 does. The chat still tells the owner to archive the session (it closes the chat in the app), and says whether the worktree was removed.
+
 ## Files to touch
 - New `workflow/tools/screenshot.ps1`.
 - New `workflow/tools/screenshot.gd` (SceneTree helper: load, force overlay on, wait, save, quit).
 - `CLAUDE.md`: the two "Claude Code only" lines (behaviour 8).
 - `.claude/skills/implement/SKILL.md`: step 4 (behaviour 8).
 - `.claude/agents/review-filter.md`: `model:` line (behaviour 10).
+- `.claude/skills/implement/SKILL.md`: Merge, new removal step after step 6 and corrected step 7 (behaviours 11, 12, 14).
+- `.claude/skills/ideas/SKILL.md`: "Start of every session" (behaviour 13).
 
 No changes to AGENTS.md (028 decision 7), check.ps1, addons/ or game code.
 
@@ -53,6 +66,11 @@ review-filter (10), before editing the file:
 - **Keep** `model: sonnet` if its verdicts match the baseline on all 6 findings and each reason cites the right code. Any keep that becomes drop or minor, or a wrong citation, means **undo**: don't add the line. Report the times either way.
 - Remove the temporary worktree (`git worktree remove`).
 
+Worktree removal (11–14):
+- **Checks, before merge:** in a scratch repo (`git init` in the scratchpad, one commit, a worktree), show the two checks from 11 refuse a worktree with an untracked file and one with an unmerged commit, and accept a clean merged one, which `worktree remove` then removes. Show the output.
+- **Real run:** this plan's own merge. Expect the removal step to run, or Windows' refusal to be reported and the merge steps to go on.
+- **Result:** after this plan's merge, `git worktree list` shows only the main folder. If Windows refused in the step before, the next /ideas start-up removes it, and the list is checked again then. The #36 leftover `worktree-fixes-e5f744` (clean, at `5db67b3`, which is in main) must be gone by then too: the owner's OK before, or the new /ideas start-up.
+
 Owner steps (not Implement):
 - Turn on "Draw attention on notifications" (change 5). Test: the next stop flashes the taskbar.
 - After merge, Ideas updates plan 028's status line and closes its open question 2.
@@ -64,3 +82,4 @@ Owner steps (not Implement):
 - Trying Haiku, or moving any other agent or skill to another model.
 - A notification hook (028 change 5: the app setting is enough).
 - 028 change 7 (parallel sections) and open question 1.
+- Removing worktrees outside `.claude/worktrees/`, `--force` removal of any kind, and changes to how `claude/*` branches are deleted.
