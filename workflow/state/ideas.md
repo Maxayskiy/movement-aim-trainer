@@ -131,6 +131,8 @@
 
 - 2026-11-30 (028 change 6, worktree): triage clear and small. One plan, two stages: stage 1 = Implement in a worktree session (branch from local main, merge from the main folder, /ideas commits plans only in the main folder); stage 2 (after stage 1 is verified) = drop the `workflow/state`/`workflow/plans` exception in check.ps1, review.ps1 and the review skill text. Proof screenshots in a worktree: since change 3 isn't built, Implement asks the user to open the worktree in the Godot editor. This plan's own Implement chat is the worktree trial. Approved 2026-11-30: issue #35, `workflow/plans/035-implement-worktree.md`.
 
+- 2026-12-01 (028 changes 3, 5, 9): triage clear and small, one plan. Helper in `workflow/tools/screenshot.gd` (028 open question 2), like typecheck_all.gd. Overlay forced on via `start_visible`; default wait 128 physics frames; PNG in `.godot/proof/`. Change 5 is an owner step only. Change 9 tries `model: sonnet`, compared against an opus baseline on 016 r1 at `2573839` (6 findings); kept only if all 6 verdicts match. Approved 2026-12-01: issue #37, `workflow/plans/037-proof-screenshots.md`.
+
 ## Plans
 
 - **Movement base (phase 1)**: Big, split into 6 features (see Decisions).
