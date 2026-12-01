@@ -1,6 +1,6 @@
 # Complexity gate passes files gdradon skips
 Issue: #31
-Status: approved (2026-11-27)
+Status: merged (45dfda0, 2026-11-28)
 
 Bug found in #29 review r1 (`workflow/reviews/029-code-quality-checks-r1.md` and `-r1-codexchat.md`). check.ps1's complexity step (`workflow/tools/check.ps1:51-67`) can pass without grading a file.
 

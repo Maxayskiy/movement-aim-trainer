@@ -249,8 +249,9 @@ Savings are estimates from one feature (018).
 - **Risk:** two branches both need a shared file; Ideas checks before approving the second plan. Twice the playtests and OKs in flight.
 - **Test:** two small features in different sections, built in parallel, merged one after the other, check.ps1 green on main after each.
 - **Undo:** revert the roadmap change; go back to one feature at a time.
+- **Roadmap changed since this was written (2026-11-30 check):** the roadmap now has the phase-gate audit line (#29) and a "Keeping room to change" section, and the Phase 3 gate reads "passes its tests, alone and with the earlier ones, before the next one starts". When this change is planned, keep both, and reword the gate to "before it merges" while keeping "alone and with the earlier ones".
 
-### 8. Faster typecheck (optional)
+### 8. Faster typecheck (built in #30)
 - **Moved to #30** (2026-11-27): built on its own as `workflow/plans/030-faster-typecheck.md`. A probe there measured one process at about 2.4 s for 59 scripts.
 - **Saves:** ~15 s per check. **Effort:** small to medium.
 - **Files:** `workflow/tools/check.ps1`. One Godot process per script takes 19 s for 59 scripts; one process that loads every script would be faster.

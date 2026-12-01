@@ -1,6 +1,6 @@
 # Agent workflow efficiency, stage 2: faster typecheck
 Issue: #30
-Status: approved (2026-11-27)
+Status: merged (8f80d98, 2026-11-28)
 
 check.ps1's typecheck starts one Godot process per script. Replace that with one Godot process that compiles every script and lists the ones that fail. Same scripts, same errors, same pass/fail rule; about 2 s instead of 19-26 s. This is plan 028 change 8 ("Faster typecheck"), now built on its own.
 
