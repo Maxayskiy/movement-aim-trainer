@@ -1,6 +1,6 @@
 # Agent workflow efficiency
 Issue: #28
-Status: stage 1 done, #28 closed (2026-11-30): changes 1–2 merged (89c3d61), trial kept change 4, ask rules confirmed. Change 4 built in #34 (417bdfa); change 8 was built in #30. Change 6 is filed as #35 (`035-implement-worktree.md`). Changes 3, 5, 7 and 9 are not filed yet.
+Status: stage 1 done, #28 closed (2026-11-30): changes 1–2 merged (89c3d61), trial kept change 4, ask rules confirmed. Change 4 built in #34 (417bdfa); change 8 was built in #30. Change 6 built in #35 (8a75d04). Changes 3, 5, 7 and 9 are not filed yet.
 
 Make the feature loop (Ideas → Implement → playtest → review → fix → merge) need fewer inputs and less idle time, without lowering quality. The owner still approves plans, playtests, OKs every fix round, and decides merges and pushes.
 
@@ -220,7 +220,7 @@ Savings are estimates from one feature (018).
 - **Verified:** banners for questions, permission requests and finished tasks are already on; taskbar flash is off. The docs' Windows Notification hook example opens a dialog box, so a hook adds little over the app.
 - **Risk:** none. **Test:** next stop flashes the taskbar. **Undo:** turn it off.
 
-### 6. Implement in its own worktree
+### 6. Implement in its own worktree (built in #35)
 - **Saves:** no clock time; stops cross-branch commits, and is needed for change 7. **Effort:** medium.
 - **Files:** `.gitignore` (add `.claude/worktrees/`); `/implement` step 2 and Merge; `/ideas` step 7 (commit plans on main in the main folder only); `CLAUDE.md` (godot-ai line).
 - **What:**

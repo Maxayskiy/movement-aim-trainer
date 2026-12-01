@@ -1,6 +1,6 @@
 # Implement in its own worktree
 Issue: #35
-Status: approved
+Status: merged (8a75d04, 2026-11-30); review r1 fixes, r2 no findings
 
 Spec: `workflow/plans/028-agent-efficiency.md` change 6, plus dropping the Ideas-folder exception in review.ps1 and check.ps1 once change 6 works. Where they differ, this plan wins.
 
