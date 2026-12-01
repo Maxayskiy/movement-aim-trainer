@@ -1,6 +1,6 @@
 # Agent workflow efficiency
 Issue: #28
-Status: stage 1 done, #28 closed (2026-11-30): changes 1–2 merged (89c3d61), trial kept change 4, ask rules confirmed. Change 4 moves to #34; change 8 was built in #30. Changes 3, 5, 6, 7 and 9 are not filed yet.
+Status: stage 1 done, #28 closed (2026-11-30): changes 1–2 merged (89c3d61), trial kept change 4, ask rules confirmed. Change 4 built in #34 (417bdfa); change 8 was built in #30. Changes 3, 5, 6, 7 and 9 are not filed yet.
 
 Make the feature loop (Ideas → Implement → playtest → review → fix → merge) need fewer inputs and less idle time, without lowering quality. The owner still approves plans, playtests, OKs every fix round, and decides merges and pushes.
 

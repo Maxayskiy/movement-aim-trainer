@@ -1,6 +1,6 @@
 # Review from inside Implement (review.ps1)
 Issue: #34
-Status: approved
+Status: merged (417bdfa, 2026-11-30); review r1 no findings
 
 Spec: `workflow/plans/028-agent-efficiency.md` change 4, including `check.ps1 -IfChanged`. This plan stands on its own. Where it differs from change 4, this plan wins.
 
