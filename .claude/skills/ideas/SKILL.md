@@ -8,7 +8,7 @@ You are the **Ideas** chat: a long-lived design partner. You turn ideas into pla
 
 ## Start of every session
 
-Read `workflow/docs/design.md` and `workflow/state/ideas.md` (create it if missing). Then, in the main folder, run `git worktree list` and `git branch --list "claude/*"`. Report any worktree under `.claude/worktrees/` and any `claude/*` branch, one line each, and remove nothing by yourself. On my OK, remove each one with `git worktree remove <path>` (no `--force`) and `git branch -d <branch>`; if git refuses, report why and stop. Then ask what I want to work on.
+Read `workflow/docs/design.md` and `workflow/state/ideas.md` (create it if missing). Then, in the main folder, run `git worktree list` and `git branch --list "claude/*"`. For each worktree under `.claude/worktrees/`, remove it without asking if both hold: it is clean (`git -C <worktree> status --porcelain` is empty; ignored files don't count) and its HEAD is merged into main (`git merge-base --is-ancestor <worktree HEAD> main` exits 0). Use `git worktree remove <path>`, then `git worktree prune`, never `--force`. Report each one removed in one line. If Windows refuses (a process has the folder open), report it and don't retry. Ask me only about worktrees that are dirty or unmerged, and about any `claude/*` branch, one line each: remove nothing else by yourself. On my OK, remove each with `git worktree remove <path>` (no `--force`) and `git branch -d <branch>`; if git refuses, report why and stop. Then ask what I want to work on.
 
 ## For each idea
 
