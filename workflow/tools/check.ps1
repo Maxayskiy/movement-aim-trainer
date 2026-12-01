@@ -2,6 +2,9 @@
 # Run from anywhere:
 #   powershell -NoProfile -ExecutionPolicy Bypass -File workflow/tools/check.ps1
 # Exits 0 when all checks pass, 1 on the first failure.
+# A pass on a clean tree is recorded in .godot/last-green. With -IfChanged, the
+# run is skipped when that record names HEAD and the tree is still clean.
+param([switch]$IfChanged)
 
 # 'Continue': Godot prints errors to stderr; we judge each step by its exit code.
 $ErrorActionPreference = 'Continue'
@@ -27,6 +30,26 @@ function Fail([string]$step) {
 
 function Step([string]$name) {
     Write-Host "`n== $name ==" -ForegroundColor Cyan
+}
+
+# Why the tree isn't clean, or nothing when it is. workflow/state and workflow/plans
+# don't count: the Ideas chat edits them while Implement works.
+function Get-DirtyReason {
+    $tracked = @(git status --porcelain --untracked-files=no -- . ':(exclude)workflow/state' ':(exclude)workflow/plans')
+    if ($LASTEXITCODE -ne 0) { return 'git status failed' }
+    if ($tracked.Count -gt 0) { return "uncommitted change: $($tracked[0].Substring(3))" }
+    $untracked = @(git ls-files --others --exclude-standard -- src tests levels assets)
+    if ($LASTEXITCODE -ne 0) { return 'git ls-files failed' }
+    if ($untracked.Count -gt 0) { return "untracked file: $($untracked[0])" }
+}
+
+$startHead = git rev-parse HEAD
+$greenRecord = Join-Path $root '.godot\last-green'
+if ($IfChanged -and $startHead -and (Test-Path $greenRecord)) {
+    if ((Get-Content $greenRecord -TotalCount 1) -eq $startHead -and -not (Get-DirtyReason)) {
+        Write-Host "Already green at $(git rev-parse --short $startHead), skipped"
+        exit 0
+    }
 }
 
 if (-not (Test-Path $godot)) { Write-Host "Godot not found at $godot (set `$env:GODOT)"; Fail 'setup' }
@@ -140,4 +163,15 @@ Step "Tests (GUT, real time, $($realTimeTests.Count) files)"
 if ($LASTEXITCODE -ne 0) { Fail 'tests (real time)' }
 
 Write-Host "`nALL CHECKS PASSED" -ForegroundColor Green
+
+# Record the green commit, only now that every step has passed.
+$reason = Get-DirtyReason
+$endHead = git rev-parse HEAD
+if (-not $startHead -or $endHead -ne $startHead) { $reason = 'HEAD moved during the run' }
+if ($reason) {
+    Write-Host "Not recorded: $reason"
+} else {
+    [IO.File]::WriteAllText($greenRecord, $startHead)
+    Write-Host "Recorded green: $(git rev-parse --short $startHead)"
+}
 exit 0
