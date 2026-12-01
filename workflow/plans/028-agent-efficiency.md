@@ -1,6 +1,6 @@
 # Agent workflow efficiency
 Issue: #28
-Status: changes 1–2 merged (89c3d61); trial done on #29 review r1 (2026-11-27), change 4 kept; next: review.ps1 plan (after #30 and #31)
+Status: stage 1 done, #28 closed (2026-11-30): changes 1–2 merged (89c3d61), trial kept change 4, ask rules confirmed. Change 4 moves to #34; change 8 was built in #30. Changes 3, 5, 6, 7 and 9 are not filed yet.
 
 Make the feature loop (Ideas → Implement → playtest → review → fix → merge) need fewer inputs and less idle time, without lowering quality. The owner still approves plans, playtests, OKs every fix round, and decides merges and pushes.
 
@@ -322,7 +322,7 @@ From Implement A. Build-step times come from git reflog and check log times (±1
 | Report as good as a Codex-chat review of the same round | Met. Compared with `workflow/reviews/029-code-quality-checks-r1-codexchat.md` (Codex desktop chat, same commit `fba28c0`). Both found the same three problems: the `_`-prefix plan mismatch, gdradon skipping a file it can't convert (a local named `from`), and quality-log.md not naming phase 2 as the first audit gate. They differ only in severity: exec rated the gdradon skip minor, the chat rated it a finding. The chat review also noted, as minor, that a missing gdradon launcher passes silently; exec didn't. The follow-ups are #31 and a rewording of plan 029. |
 
 ### Ask rules (change 2)
-Test on `spike/merge-ask-test`, 21:40–21:42. Result pending: which of `git merge` and `git -C . merge` prompted, in Bash and PowerShell, isn't recorded yet.
+Confirmed 2026-11-30 during the #32 merge: `git merge` and `git push` from the Implement chat each showed the owner a permission prompt (2 prompts, 2 commands). The `git -C` forms and the other shell weren't tested separately; the rules for them are the same pattern.
 
 ### /implement deviations seen in the trial
 - It waited for "commit" instead of committing on its own (+1 input, ~2 min idle).
