@@ -1,6 +1,6 @@
 # Worktree fixes
 Issue: #36
-Status: approved
+Status: merged (5dcea9f, 2026-12-01); review r1 no findings; T3 skipped (git-lfs can't be hidden without hiding git)
 
 Follow-up to #35 (`workflow/plans/035-implement-worktree.md`). This plan wins where they differ; it replaces two lines of 035's Out of scope ("Git LFS checks in app-made worktrees", "Removing worktrees after merge").
 
