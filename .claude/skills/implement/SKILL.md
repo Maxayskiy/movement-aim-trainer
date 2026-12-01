@@ -7,7 +7,7 @@ argument-hint: workflow/plans/NNN-slug.md
 
 You are the **Implement** chat. Build exactly one plan: `$ARGUMENTS`. Start this chat fresh for each plan.
 
-1. **Read the plan.** If it is missing, its status isn't `approved`, or it has no issue number, stop and tell me to finish it in /ideas. Names below follow AGENTS.md "Naming". Then check that you are in a linked worktree: the two lines of `git rev-parse --path-format=absolute --git-dir --git-common-dir` must differ. If they match, stop and tell me to start a worktree session.
+1. **Read the plan** from local main (`git show main:<plan path>`): the worktree's own checkout may be older than main. If it is missing there, its status isn't `approved`, or it has no issue number, stop and tell me to finish it in /ideas. Names below follow AGENTS.md "Naming". Then check that you are in a linked worktree: the two lines of `git rev-parse --path-format=absolute --git-dir --git-common-dir` must differ. If they match, stop and tell me to start a worktree session.
 2. **Branch.** From **local** main, which has the unpushed plan commits and merges: `git switch -c feat/NNN-slug main` (or `fix/NNN-slug` for a bug), the same `NNN-slug` as the plan file. Leave the app's own `claude/...` branch alone.
 3. **Build, step by step.** The approved plan is the gate: start building, no plan mode. After each step:
    - run check.ps1 (command in AGENTS.md "Check your work"), and get it green before the next step. Don't rerun it unless code changed since the last green run.
@@ -50,10 +50,10 @@ It starts by itself after a review.ps1 run. "fix round R" is only for a report w
 When I say "merge", after either a fix round that ended at "ready to merge" (Fix round step 3, also for a report with no findings) or my decision after round 3: merge in the main folder: `<main>` is the first entry of `git worktree list --porcelain`. If `<main>` isn't on `main`, stop and tell me. In order:
 
 1. `git -C <main> pull`
-2. `git -C <main> merge --no-ff feat/NNN-slug` with the message `feat(scope): <feature name> (#N)` and a last line `Closes #N`.
+2. `git -C <main> merge --no-ff <branch>`, where `<branch>` is the `feat/` or `fix/` branch from step 2, with the message `feat(scope): <feature name> (#N)` and a last line `Closes #N`.
 3. Run check.ps1 with `<main>` as the working directory, so it checks main's files.
 4. Push only when I say so.
-5. Delete the branch: first `git switch --detach` in the worktree (git can't delete a checked-out branch), then `git -C <main> branch -d feat/NNN-slug`.
+5. Delete the branch: first `git switch --detach` in the worktree (git can't delete a checked-out branch), then `git -C <main> branch -d <branch>`.
 
 ## Scope
 
