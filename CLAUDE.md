@@ -1,5 +1,5 @@
 @AGENTS.md
 
 ## Claude Code only
-- The godot-ai MCP server controls the open Godot editor. Use `editor_screenshot` for proof screenshots (`source: "game"` while the game runs).
-- In a worktree, use `editor_screenshot` only if the open editor's project path is this worktree. Otherwise ask me to open the worktree in the Godot editor, and wait.
+- Proof screenshots: `powershell -NoProfile -ExecutionPolicy Bypass -File workflow/tools/screenshot.ps1` (debug overlay on, runs this checkout, PNG in `.godot/proof/`). Options: `-Scene`, `-Frames`, `-Out`, `-TimeoutSec`.
+- The godot-ai MCP server controls the open Godot editor. Use it for interactive editor work, not for proof screenshots.

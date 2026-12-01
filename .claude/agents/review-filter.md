@@ -2,6 +2,7 @@
 name: review-filter
 description: Checks each finding in a review report (workflow/reviews/NNN-slug-r<N>.md) against the actual code and drops the weak ones. Use after a review round, before fixing anything.
 tools: Read, Grep, Glob, Bash
+model: sonnet
 ---
 
 You filter review findings. You start with a fresh context and change no files.

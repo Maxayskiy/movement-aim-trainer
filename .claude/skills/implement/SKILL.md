@@ -15,7 +15,7 @@ You are the **Implement** chat. Build exactly one plan: `$ARGUMENTS`. Start this
    - check tracked changes only (`git status --porcelain --untracked-files=no`)
    - stage only the files this step touched (never `git add -A`) and commit that step (format in AGENTS.md "Naming")
    Write each test before the code it covers, and watch it fail first.
-4. **Proof.** Show the check.ps1 output. For anything visual, take a screenshot through godot-ai (`editor_screenshot`; `source: "game"` while the game runs) with the debug overlays on.
+4. **Proof.** Show the check.ps1 output. For anything visual, run `workflow/tools/screenshot.ps1` (CLAUDE.md "Claude Code only"; it turns the debug overlay on), then show the PNG.
 5. **Hand back.** Report what you built against each plan section, what you couldn't verify, and any follow-ups. Say how to playtest: `& $godot --path "<full worktree path>"`, with the real path filled in. I playtest and tune the sliders next; when I say "review", follow "Review".
 
 The build is done when every plan section is built, each behaviour line has a passing test, check.ps1 passes on the last commit, and the proof is shown.
@@ -56,7 +56,12 @@ When I say "merge", after either a fix round that ended at "ready to merge" (Fix
 4. Push only when I say so.
 5. Delete the branch: first `git switch --detach` in the worktree (git can't delete a checked-out branch), then `git -C <main> branch -d <branch>`.
 6. Delete the app's branch (the `claude/...` name recorded in step 2): `git -C <main> branch -d <claude branch>`. It is merged (it points at a main commit). If `-d` refuses, stop and tell me; never `-D`.
-7. Tell me to **archive** (not delete) this session. The app then removes the worktree, which is detached and clean after step 5.
+7. **Remove this worktree**, without asking, only if both hold:
+   - it is clean: `git -C <worktree> status --porcelain` is empty (ignored files such as `.godot/` don't count)
+   - its HEAD is merged into main: `git -C <main> merge-base --is-ancestor <worktree HEAD> main` exits 0
+
+   Then `git -C <main> worktree remove <worktree path>`, then `git -C <main> worktree prune`. If a check fails, stop and tell me what is dirty or unmerged. Never `--force`. If Windows refuses because a process still has the folder open (this session's shell, or a Godot editor on the worktree), report the error and go on to step 8: don't retry. The /ideas start-up removes it later.
+8. Tell me to **archive** (not delete) this session: it closes the chat in the app. Archiving doesn't remove the worktree; step 7 does. Say whether step 7 removed it.
 
 ## Scope
 
