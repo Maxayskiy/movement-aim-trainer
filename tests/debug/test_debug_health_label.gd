@@ -3,6 +3,7 @@ extends GutTest
 ## workflow/plans/038-debug-label-cleanup.md.
 
 const DUMMY_SCENE: PackedScene = preload("res://src/targets/dummy.tscn")
+const COURSE_PATH: String = "res://levels/movement_course/movement_course.tscn"
 const CONFIG_PATH: String = "res://src/targets/dummy_config.tres"
 const HEIGHT_TOL: float = 0.001
 
@@ -107,3 +108,12 @@ func test_resized_signal() -> void:
 	assert_almost_eq(heights[2], 3.0, HEIGHT_TOL)
 	await _ticks(16)
 	assert_eq(heights.size(), 3, "no emit on idle ticks")
+
+
+func test_freeing_the_whole_scene_raises_no_error() -> void:
+	var scene: Node = (load(COURSE_PATH) as PackedScene).instantiate()
+	add_child(scene)
+	await _ticks(1)
+	scene.free()
+	assert_engine_error_count(0, "no script error while the scene is freed")
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

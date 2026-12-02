@@ -30,3 +30,7 @@ func alpha(now: float) -> float:
 	if not _showing:
 		return 0.0
 	return clampf(1.0 - (now - _shown_at) / duration, 0.0, 1.0)
+
+
+func clear() -> void:
+	_showing = false

@@ -42,3 +42,9 @@ func test_duration_1_and_clamp() -> void:
 	assert_almost_eq(_fade.alpha(2.25), 0.75, ALPHA_TOL)
 	_fade.duration = 0.0
 	assert_almost_eq(_fade.duration, 0.01, ALPHA_TOL)
+
+
+func test_clear_hides_at_once() -> void:
+	_fade.show(false, 10.0)
+	_fade.clear()
+	assert_almost_eq(_fade.alpha(10.0), 0.0, ALPHA_TOL)
