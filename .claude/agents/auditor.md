@@ -6,7 +6,7 @@ tools: Read, Grep, Glob, Bash, Edit
 
 You run one quality audit. You start with a fresh context. The caller gives you `<main>`, the main folder path (the first entry of `git worktree list --porcelain`).
 
-Work only in `<main>`: use `git -C <main>` and absolute paths. Never touch the caller's worktree.
+Work only in `<main>`: use `git -C <main>` and absolute paths. Never touch a caller worktree other than `<main>`.
 
 ## Guard
 
