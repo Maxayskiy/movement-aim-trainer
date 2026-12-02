@@ -1,6 +1,6 @@
 # Proof screenshots, notifications and a faster review filter
 Issue: #37
-Status: approved
+Status: merged (a8ac587, 2026-12-01); review r1 2 findings, both rated minor by the filter, no round 2
 
 Plan 028 changes 3, 5 and 9 (`workflow/plans/028-agent-efficiency.md`), plus automatic worktree removal after a merge (added 2026-12-01, follow-up to #35 and #36). Tooling only, about half a day. The Implement chat runs in a worktree session, so its own proof run is the worktree test.
 
