@@ -15,8 +15,17 @@ extends Node3D
 @export var marker_color: Color = Color(1.0, 0.0, 0.0)
 
 var _mesh: SphereMesh
-## Each entry: [MeshInstance3D, spawn time in usec].
-var _markers: Array[Array] = []
+var _markers: Array[Marker] = []
+
+
+## One spawned sphere and when it appeared.
+class Marker:
+	var node: MeshInstance3D
+	var spawned_usec: int
+
+	func _init(new_node: MeshInstance3D, new_spawned_usec: int) -> void:
+		node = new_node
+		spawned_usec = new_spawned_usec
 
 
 func _ready() -> void:
@@ -37,24 +46,31 @@ func marker_count() -> int:
 ## Marker world positions, oldest first.
 func marker_positions() -> Array[Vector3]:
 	var positions: Array[Vector3] = []
-	for entry: Array in _markers:
-		positions.append((entry[0] as MeshInstance3D).global_position)
+	for marker: Marker in _markers:
+		positions.append(marker.node.global_position)
 	return positions
 
 
 func clear() -> void:
-	for entry: Array in _markers:
-		(entry[0] as Node).queue_free()
-	_markers.clear()
+	while not _markers.is_empty():
+		_drop_oldest()
 
 
 func _process(_delta: float) -> void:
 	visible = _panel_visible()
 	var now: int = Time.get_ticks_usec()
 	var lifetime_usec: int = int(marker_lifetime * 1_000_000.0)
-	while not _markers.is_empty() and now - (_markers[0][1] as int) >= lifetime_usec:
-		(_markers[0][0] as Node).queue_free()
-		_markers.remove_at(0)
+	while not _markers.is_empty() and now - _markers[0].spawned_usec >= lifetime_usec:
+		_drop_oldest()
+
+
+## Frees the oldest marker. Does nothing when there is none, so a cap loop with
+## max_markers <= 0 still ends.
+func _drop_oldest() -> void:
+	if _markers.is_empty():
+		return
+	_markers[0].node.queue_free()
+	_markers.remove_at(0)
 
 
 func _panel_visible() -> bool:
@@ -67,14 +83,13 @@ func _on_shot_fired(
 	if collider == null or not _panel_visible():
 		return
 	while _markers.size() >= max_markers and not _markers.is_empty():
-		(_markers[0][0] as Node).queue_free()
-		_markers.remove_at(0)
-	var marker: MeshInstance3D = MeshInstance3D.new()
-	marker.mesh = _mesh
-	marker.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(marker)
-	marker.global_position = hit_position
-	_markers.append([marker, Time.get_ticks_usec()])
+		_drop_oldest()
+	var node: MeshInstance3D = MeshInstance3D.new()
+	node.mesh = _mesh
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(node)
+	node.global_position = hit_position
+	_markers.append(Marker.new(node, Time.get_ticks_usec()))
 
 
 func _build_mesh() -> void:
