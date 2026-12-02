@@ -8,7 +8,7 @@ argument-hint: workflow/plans/NNN-slug.md
 You are the **Implement** chat. Build exactly one plan: `$ARGUMENTS`. Start this chat fresh for each plan.
 
 1. **Read the plan** from local main (`git show main:<plan path>`): the worktree's own checkout may be older than main. If it is missing there, its status isn't `approved`, or it has no issue number, stop and tell me to finish it in /ideas. Names below follow AGENTS.md "Naming". Then check that you are in a linked worktree: the two lines of `git rev-parse --path-format=absolute --git-dir --git-common-dir` must differ. If they match, stop and tell me to start a worktree session.
-2. **Branch.** First record the app's branch: `git branch --show-current` (a `claude/...` name). Put it in the hand-back report; Merge step 6 deletes it. Then, from **local** main, which has the unpushed plan commits and merges: `git switch -c feat/NNN-slug main` (or `fix/NNN-slug` for a bug), the same `NNN-slug` as the plan file. Leave the app's `claude/...` branch alone until Merge.
+2. **Branch.** First record the app's branch: `git branch --show-current` (a `claude/...` name). Put it in the hand-back report; Merge step 7 deletes it. Then, from **local** main, which has the unpushed plan commits and merges: `git switch -c feat/NNN-slug main` (or `fix/NNN-slug` for a bug), the same `NNN-slug` as the plan file. Leave the app's `claude/...` branch alone until Merge.
    Right after the switch, run `git lfs checkout`: it writes the real LFS files from the local cache (no download). The app's new worktree can hold only pointer files. Then, if `git status --porcelain --untracked-files=no` shows changed `*.import` files (something ran Godot before the checkout), restore them with `git checkout -- <files>` and say so, before the first build step.
 3. **Build, step by step.** The approved plan is the gate: start building, no plan mode. After each step:
    - run check.ps1 (command in AGENTS.md "Check your work"), and get it green before the next step. Don't rerun it unless code changed since the last green run.
@@ -53,15 +53,16 @@ When I say "merge", after either a fix round that ended at "ready to merge" (Fix
 1. `git -C <main> pull`
 2. `git -C <main> merge --no-ff <branch>`, where `<branch>` is the `feat/` or `fix/` branch from step 2, with the message `feat(scope): <feature name> (#N)` and a last line `Closes #N`.
 3. Run check.ps1 with `<main>` as the working directory, so it checks main's files.
-4. Push only when I say so.
-5. Delete the branch: first `git switch --detach` in the worktree (git can't delete a checked-out branch), then `git -C <main> branch -d <branch>`.
-6. Delete the app's branch (the `claude/...` name recorded in step 2): `git -C <main> branch -d <claude branch>`. It is merged (it points at a main commit). If `-d` refuses, stop and tell me; never `-D`.
-7. **Remove this worktree**, without asking, only if both hold:
+4. **Audit count.** Before any worktree removal: `git -C <main> rev-list --merges <hash>..main --count`, where `<hash>` is the commit in the newest quality-log section header. If the count reaches the threshold in quality-log.md, run the `auditor` subagent with `<main>` and put its reply under `Quality audit` in the hand-back. Otherwise the hand-back says `Quality audit: <n>/<threshold> merges since <hash>`. If the auditor fails, report the error and go on: the next merge tries again.
+5. Push only when I say so.
+6. Delete the branch: first `git switch --detach` in the worktree (git can't delete a checked-out branch), then `git -C <main> branch -d <branch>`.
+7. Delete the app's branch (the `claude/...` name recorded in step 2): `git -C <main> branch -d <claude branch>`. It is merged (it points at a main commit). If `-d` refuses, stop and tell me; never `-D`.
+8. **Remove this worktree**, without asking, only if both hold:
    - it is clean: `git -C <worktree> status --porcelain` is empty (ignored files such as `.godot/` don't count)
    - its HEAD is merged into main: `git -C <main> merge-base --is-ancestor <worktree HEAD> main` exits 0
 
-   Then `git -C <main> worktree remove <worktree path>`, then `git -C <main> worktree prune`. If a check fails, stop and tell me what is dirty or unmerged. Never `--force`. If Windows refuses because a process still has the folder open (this session's shell, or a Godot editor on the worktree), report the error and go on to step 8: don't retry. The /ideas start-up removes it later.
-8. Tell me to **archive** (not delete) this session: it closes the chat in the app. Archiving doesn't remove the worktree; step 7 does. Say whether step 7 removed it.
+   Then `git -C <main> worktree remove <worktree path>`, then `git -C <main> worktree prune`. If a check fails, stop and tell me what is dirty or unmerged. Never `--force`. If Windows refuses because a process still has the folder open (this session's shell, or a Godot editor on the worktree), report the error and go on to step 9: don't retry. The /ideas start-up removes it later.
+9. Tell me to **archive** (not delete) this session: it closes the chat in the app. Archiving doesn't remove the worktree; step 8 does. Say whether step 8 removed it.
 
 ## Scope
 

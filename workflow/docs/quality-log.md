@@ -1,20 +1,20 @@
 # Quality log
 Status: living document
 
-Report-only code quality audits, one section per roadmap phase gate (newest at the bottom). Audits block nothing. Each finding starts as `Status: open`; the owner changes it to `plan #N` (it becomes an issue through /ideas) or `accepted`. An accepted finding isn't reported again unless the code around it changed.
+Report-only code quality audits, one section per audit (newest at the bottom). Audits block nothing. Each finding starts as `Status: open`; the owner changes it to `plan #N` (it becomes an issue through /ideas) or `accepted`. A finding that is `accepted`, `plan #N` or `plan, pending` isn't reported again unless the code around it changed.
 
 ## How to run an audit
 
-Run it in a fresh chat at a phase gate. The first audit runs at the end of phase 2, before phase 3 tech files start. Earlier gates (the phase 1 gate playtest, even if it's held later) don't start the log.
+An audit runs every 10 merges to main, counted with `git rev-list --merges <hash>..main --count`, where `<hash>` is the commit in the newest section's header. It runs automatically from /implement Merge through the `auditor` subagent, or early with `/audit`. Start from a fresh context.
 
 1. **Scope.** The `src/` files changed since the commit named in the newest audit section: `git diff --name-only <hash> HEAD -- src`. If there is no audit section yet, all of `src/`.
-2. **Context.** Read AGENTS.md and every earlier finding marked `accepted`.
+2. **Context.** Read AGENTS.md and every earlier finding whose status is `accepted`, `plan #N` or `plan, pending`. Don't report any of them again unless the code around it changed since that audit's commit.
 3. **Check.** Check each file in scope against the smells and project checks below. Each is a judgement call. A rule in AGENTS.md or a decision in a plan wins over a smell. Skip what check.ps1 already enforces (format, lint, types, warnings, complexity).
-4. **Write.** Append `## YYYY-MM-DD, phase N gate, commit <short hash>`, a scope line, then one line per finding:
+4. **Write.** Append `## YYYY-MM-DD, after <n> merges, commit <short hash>` (`manual, after <n> merges` when run from `/audit`), where `<short hash>` is main's HEAD at the start of the audit, so the next count starts there. Then a scope line, then one line per finding:
    `Q<n>. file:line. <smell or check>. <problem>. Fix: <suggested fix>. Status: open`
-   Number findings on from the last `Q` id in this file.
-5. **Patterns.** List any pattern seen in 3 or more places under a `Patterns` line in the section. The owner decides each one once (keep, replace, or make a helper), and one line goes into AGENTS.md.
-6. **Stop.** Change no other file. Hand the section to the owner.
+   Number findings on from the last `Q` id in this file. With no `src/` file changed, still write the header plus `Scope: no src/ changes since <hash>. No findings.`, so the count resets.
+5. **Patterns.** List any pattern seen in 3 or more places under a `Patterns` line in the section, one per line: `- P<n>. <pattern>. Status: open`. The owner decides each one once (`keep`, `replace (plan #N)` or `helper (plan #N)`), and one line goes into AGENTS.md.
+6. **Stop.** Change no other file. The auditor commits only this file on main (`docs(quality): add quality audit <date>`) and doesn't push. It returns, for the owner, the section header, the commit hash, a table of findings with a recommendation (`plan` or `accept`) and a one-line reason each, and a recommended decision per pattern. Statuses in the log stay `open`; recommendations go only in the reply.
 7. **Optional, owner only.** The owner may run `/improve-codebase-architecture` afterwards for deepening ideas. If the owner wants any of its candidates kept, the chat adds them to the same section as findings, with `Architecture` as the smell or check.
 
 ## Smells
