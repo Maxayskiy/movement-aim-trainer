@@ -40,6 +40,8 @@ var panel_visible: bool:
 var _player: SUCC
 var _process_ms: float = 0.0
 var _physics_ms: float = 0.0
+## Key box Labels by KEY_ACTIONS name, looked up once in _ready.
+var _key_labels: Dictionary[String, Label] = {}
 
 @onready var _speedometer: Label = $Speedometer
 @onready var _panel: PanelContainer = $Panel
@@ -51,6 +53,8 @@ func _ready() -> void:
 	add_to_group(GROUP)
 	tracker.max_chain_ground_ticks = max_chain_ground_ticks
 	sampler.interval = perf_refresh_interval
+	for key_name: String in KEY_ACTIONS:
+		_key_labels[key_name] = _keys.get_node(key_name) as Label
 	_apply_layout()
 	_player = get_parent() as SUCC
 	if _player == null:
@@ -97,10 +101,12 @@ func _process(delta: float) -> void:
 		_process_ms = Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0
 		_physics_ms = Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0
 	_speedometer.text = str(SpeedUtils.to_ups(SpeedUtils.horizontal_speed(_player.velocity)))
+	if not _panel.visible:
+		return
 	_stats.text = _build_stats()
 	for key_name: String in KEY_ACTIONS:
 		var lit: bool = Input.is_action_pressed(KEY_ACTIONS[key_name])
-		(_keys.get_node(key_name) as Label).modulate.a = KEY_LIT_ALPHA if lit else KEY_DIM_ALPHA
+		_key_labels[key_name].modulate.a = KEY_LIT_ALPHA if lit else KEY_DIM_ALPHA
 
 
 func _unhandled_input(event: InputEvent) -> void:

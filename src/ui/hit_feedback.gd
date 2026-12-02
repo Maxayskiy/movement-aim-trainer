@@ -14,6 +14,8 @@ signal killsound_played
 
 var fade: HitMarkerFade = HitMarkerFade.new()
 
+var _drawn_alpha: float = 0.0
+
 @onready var _view: HitMarkerView = $Marker
 @onready var _hit_sound: AudioStreamPlayer = $HitSound
 @onready var _kill_sound: AudioStreamPlayer = $KillSound
@@ -29,11 +31,16 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	fade.duration = config.marker_duration
+	var now: float = Time.get_ticks_usec() / 1e6
+	var alpha: float = fade.alpha(now) if config.marker_enabled else 0.0
+	# Idle: nothing shows and nothing was left showing, so there is nothing to redraw.
+	if alpha == 0.0 and _drawn_alpha == 0.0:
+		return
 	_view.config = config
 	_view.color = config.kill_color if fade.killed else config.hit_color
-	var now: float = Time.get_ticks_usec() / 1e6
-	_view.alpha = fade.alpha(now) if config.marker_enabled else 0.0
+	_view.alpha = alpha
 	_view.queue_redraw()
+	_drawn_alpha = alpha
 
 
 func _on_target_hit(_collider: Object, killed: bool) -> void:
