@@ -1,6 +1,7 @@
 class_name SpeedUtils
 extends RefCounted
-## Small helpers for reading the player's speed (used later by the speed meter).
+## Small helpers for reading the player's speed in Source units
+## (DebugOverlay's speedometer and stats).
 
 
 ## Speed along the ground plane, ignoring vertical (Y) movement.

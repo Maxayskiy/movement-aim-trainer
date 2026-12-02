@@ -3,7 +3,7 @@ extends CanvasLayer
 ## Developer overlay: a speedometer under the crosshair and a debug panel toggled with F3.
 ## Reads its parent SUCC through SUCC's public API.
 
-## Dummies find the overlay through this group: they aren't its siblings.
+## Dummy health labels find the overlay through this group: they're in another scene.
 const GROUP: StringName = &"debug_overlay"
 const NO_VALUE: String = "—"
 const KEY_LIT_ALPHA: float = 1.0
@@ -18,6 +18,8 @@ const KEY_ACTIONS: Dictionary[String, String] = {
 	"KeyCrouch": "crouch",
 }
 
+## Resets the hop tracker on respawn. Null: no reset.
+@export var respawn: PlayerRespawn
 @export var start_visible: bool = true
 @export var show_speedometer: bool = true
 @export_range(10, 48) var panel_font_size: int = 18
@@ -59,7 +61,6 @@ func _ready() -> void:
 		return
 	_player.jumped.connect(_on_jumped)
 	_player.landed.connect(_on_landed)
-	var respawn: PlayerRespawn = _player.get_node_or_null("Respawn") as PlayerRespawn
 	if respawn != null:
 		respawn.respawned.connect(_on_respawned)
 

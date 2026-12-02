@@ -1,7 +1,8 @@
 class_name HitFeedback
 extends CanvasLayer
 ## Hit marker and hit/kill sounds. A child of the Player root; listens to the
-## sibling Rifle's target_hit. Reads config every frame and on every hit.
+## rifle export's target_hit (null: no sounds or marker). Reads config every
+## frame and on every hit.
 
 ## Emitted exactly when play() is called on HitSound.
 signal hitsound_played
@@ -9,6 +10,7 @@ signal hitsound_played
 signal killsound_played
 
 @export var config: HitFeedbackConfig
+@export var rifle: Rifle
 
 var fade: HitMarkerFade = HitMarkerFade.new()
 
@@ -21,10 +23,6 @@ func _ready() -> void:
 	if config == null:
 		config = HitFeedbackConfig.new()
 	_view.config = config
-	var parent: Node = get_parent()
-	if parent == null:
-		return
-	var rifle: Rifle = parent.get_node_or_null("Rifle") as Rifle
 	if rifle != null:
 		rifle.target_hit.connect(_on_target_hit)
 
