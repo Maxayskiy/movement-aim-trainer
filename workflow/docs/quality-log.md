@@ -39,3 +39,24 @@ Fowler's code smells (*Refactoring*, ch. 3), as listed in Matt Pocock's `code-re
 1. Work done every frame or tick while nothing it depends on changed.
 2. A comment that no longer matches the code.
 3. Code that breaks a pattern line in AGENTS.md.
+
+## 2026-12-01, trial audit before phase 2 gate, commit 0bf9640
+Scope: all of `src/` (no earlier audit section; no accepted findings). 17 scripts read; `.tscn`/`.tres` not checked.
+
+Q1. src/targets/dummy.gd:114. Check 1 (per-frame work). With no DebugOverlay in the scene, `is_instance_valid(_overlay)` is false every frame, so each dummy calls `get_first_node_in_group` every frame. Fix: look the overlay up once (in `_ready`, or when it enters the group) and re-check only when it is freed. Status: open
+Q2. src/ui/hit_feedback.gd:32. Check 1. `_process` re-assigns config and calls `queue_redraw()` every frame, including all the time the marker is at alpha 0. Fix: redraw only while alpha > 0, plus one final frame. Status: open
+Q3. src/debug/debug_overlay.gd:94. Check 1. `_process` rebuilds the 13-line stats string, sets the label text and does 6 `get_node` lookups for the key boxes every frame, even when the F3 panel is hidden. Fix: skip the panel work while `_panel.visible` is false (the speedometer still updates). Status: open
+Q4. src/debug/hit_markers.gd:16. Primitive Obsession / Data Clumps. Markers are `Array[Array]` entries read as `entry[0]` (node) and `_markers[0][1]` (spawn usec). Fix: a small inner class `Marker` with `node` and `spawned_usec`. Status: open
+Q5. src/debug/hit_markers.gd:58 and :72. Duplicated Code. "Free the oldest marker" is written twice (expiry loop and cap loop); the `not _markers.is_empty()` at :72 is redundant after the `size() >= max_markers` test. Fix: one `_drop_oldest()`. Status: open
+Q6. src/weapons/rifle.gd:95-101 (also src/player/respawn.gd:27). Message Chains. `_player.camera_rig.pitch`, `.camera.global_position` and `.view_height` are walked through two nodes, 3 times in `aim()`. Fix: read `var rig = _player.camera_rig` once at the top of `aim()`. (The chain can't move into SUCC: addons/ is read-only.) Status: open
+Q7. src/targets/dummy.gd:22 and :113. Divergent Change. The target script also owns a debug label and knows `DebugOverlay`, so it changes for gameplay and for debug UI. Phase 3 enemies will want the same label. Fix: move the label into its own child script that finds the overlay; Dummy keeps only health and hit logic. Status: open
+Q8. src/ui/hit_marker_fade.gd:35. Speculative Generality. `clear()` has no caller in `src/` or `tests/`. Fix: delete it. Status: open
+Q9. src/debug/speed_utils.gd:3. Check 2 (stale comment). It says "used later by the speed meter"; DebugOverlay already uses it. Fix: reword to say what it is for now. Status: open
+Q10. src/weapons/rifle.gd:122-149. Divergent Change (mild). `_fire` casts the ray, calls `take_hit` by duck typing (`has_method`/`call`, `result: Variant`, `called` flag), validates the return type and emits two signals, in 28 lines. Duck typing is deliberate (test targets such as tests/helpers/hit_target.gd rely on it). Fix: if it grows, split into `_cast()` and `_report()`. Status: open
+
+Patterns
+- P1. Parent-must-be-SUCC guard: `get_parent() as SUCC`, then `push_error` and switch off the callbacks (rifle.gd:47, respawn.gd:15, debug_overlay.gd:53). Each disables different callbacks, so a shared helper saves little.
+- P2. Sibling lookup by node-name string: `get_node_or_null("Rifle")` and similar (hit_markers.gd:27, :28, :31; hit_feedback.gd:27; debug_overlay.gd:62). A rename silently turns the feature off.
+- P3. Pure-logic `RefCounted` that takes the tick or time from its caller, so tests need no scene (FireTimer, TargetHealth, HitMarkerFade, PerfSampler, BhopTracker).
+- P4. Config `Resource` polled every tick or frame, with an "only on change" guard where a clamp would warn or a setter would reset state (rifle.gd:110, dummy.gd:87-109, hit_feedback.gd:32-38 and :56).
+- P5. `if config == null: config = XConfig.new()` default in `_ready` (rifle.gd:53, dummy.gd:44, hit_feedback.gd:21).
