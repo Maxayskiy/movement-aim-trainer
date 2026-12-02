@@ -1,8 +1,12 @@
 class_name HitMarkers
 extends Node3D
 ## Debug: a small red sphere at each rifle hit while the F3 panel is visible.
-## A child of the Player root; listens to the sibling Rifle, Respawn and DebugOverlay.
+## A child of the Player root. The overlay, rifle and respawn exports are set in
+## player.tscn; a null one switches that hookup off.
 
+@export var overlay: DebugOverlay
+@export var rifle: Rifle
+@export var respawn: PlayerRespawn
 @export var marker_diameter: float = 0.08
 ## Seconds a marker stays.
 @export var marker_lifetime: float = 2.0
@@ -10,7 +14,6 @@ extends Node3D
 @export var max_markers: int = 64
 @export var marker_color: Color = Color(1.0, 0.0, 0.0)
 
-var _overlay: DebugOverlay
 var _mesh: SphereMesh
 ## Each entry: [MeshInstance3D, spawn time in usec].
 var _markers: Array[Array] = []
@@ -21,14 +24,8 @@ func _ready() -> void:
 	top_level = true
 	global_transform = Transform3D.IDENTITY
 	_build_mesh()
-	var parent: Node = get_parent()
-	if parent == null:
-		return
-	_overlay = parent.get_node_or_null("DebugOverlay") as DebugOverlay
-	var rifle: Rifle = parent.get_node_or_null("Rifle") as Rifle
 	if rifle != null:
 		rifle.shot_fired.connect(_on_shot_fired)
-	var respawn: PlayerRespawn = parent.get_node_or_null("Respawn") as PlayerRespawn
 	if respawn != null:
 		respawn.respawned.connect(clear)
 
@@ -61,7 +58,7 @@ func _process(_delta: float) -> void:
 
 
 func _panel_visible() -> bool:
-	return _overlay != null and _overlay.panel_visible
+	return overlay != null and overlay.panel_visible
 
 
 func _on_shot_fired(

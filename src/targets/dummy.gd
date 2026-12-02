@@ -10,16 +10,14 @@ signal damaged(damage: float, health_left: float)
 signal died
 signal respawned
 
+## Emitted when the capsule size is applied (also on the first sync).
+## height is the applied capsule height in metres.
+signal resized(height: float)
+
 @export var config: DummyConfig
-## Debug label: metres above the head.
-@export var label_offset: float = 0.3
-@export var label_font_size: int = 64
-@export var label_pixel_size: float = 0.004
-@export var label_outline_size: int = 12
 
 var health: TargetHealth = TargetHealth.new()
 
-var _overlay: DebugOverlay
 var _shape: CapsuleShape3D
 var _mesh: CapsuleMesh
 var _material: StandardMaterial3D
@@ -31,7 +29,6 @@ var _last_height: float = NAN
 
 @onready var _collision: CollisionShape3D = $Collision
 @onready var _mesh_instance: MeshInstance3D = $Mesh
-@onready var _label: Label3D = $HealthLabel
 
 
 func _init() -> void:
@@ -50,13 +47,9 @@ func _ready() -> void:
 	_material = _mesh.material.duplicate() as StandardMaterial3D
 	_mesh.material = _material
 	_mesh_instance.mesh = _mesh
-	_label.font_size = label_font_size
-	_label.pixel_size = label_pixel_size
-	_label.outline_size = label_outline_size
 	health.ticks_per_second = Engine.physics_ticks_per_second
 	_sync_config()
 	health.reset()
-	_update_label()
 
 
 ## A rifle hit. Returns what it did: IGNORED (dead, or damage <= 0), DAMAGED or KILLED.
@@ -80,10 +73,6 @@ func _physics_process(_delta: float) -> void:
 		respawned.emit()
 
 
-func _process(_delta: float) -> void:
-	_update_label()
-
-
 func _sync_config() -> void:
 	var radius: float = config.width / 2.0
 	var height: float = maxf(config.height, config.width)
@@ -98,19 +87,12 @@ func _sync_config() -> void:
 		_mesh.height = maxf(height, _mesh.height)
 		_mesh.radius = radius
 		_mesh.height = height
+		resized.emit(height)
 	_collision.position = centre
 	_mesh_instance.position = centre
-	_label.position = Vector3(0.0, height + label_offset, 0.0)
 	_material.albedo_color = config.color
 	# Only on change: a clamped value would otherwise warn every tick.
 	if config.max_health != _last_max_health:
 		_last_max_health = config.max_health
 		health.max_health = config.max_health
 	health.respawn_delay = config.respawn_delay
-
-
-func _update_label() -> void:
-	if not is_instance_valid(_overlay):
-		_overlay = get_tree().get_first_node_in_group(DebugOverlay.GROUP) as DebugOverlay
-	_label.visible = _overlay != null and _overlay.panel_visible
-	_label.text = str(ceili(health.health))

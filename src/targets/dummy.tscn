@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://src/targets/dummy.gd" id="1_dummy"]
 [ext_resource type="Resource" path="res://src/targets/dummy_config.tres" id="2_cfg"]
+[ext_resource type="Script" path="res://src/debug/debug_health_label.gd" id="3_label"]
 
 [sub_resource type="CapsuleShape3D" id="Shape_1"]
 radius = 0.4065
@@ -27,7 +28,7 @@ shape = SubResource("Shape_1")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9145, 0)
 mesh = SubResource("Mesh_1")
 
-[node name="HealthLabel" type="Label3D" parent="."]
+[node name="HealthLabel" type="Label3D" parent="." node_paths=PackedStringArray("target")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.129, 0)
 pixel_size = 0.004
 billboard = 1
@@ -36,3 +37,5 @@ outline_modulate = Color(0.16, 0.16, 0.18, 1)
 text = "100"
 font_size = 64
 outline_size = 12
+script = ExtResource("3_label")
+target = NodePath("..")
