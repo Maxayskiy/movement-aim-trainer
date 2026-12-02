@@ -1,6 +1,6 @@
 # Debug label and node reference cleanup
 Issue: #38
-Status: approved
+Status: merged (ca5d34a, review fixes 1f39c69, 2026-12-02); first merge skipped review (wrong global /implement skill), r1+r2 run afterwards
 
 Fixes from the 2026-12-01 trial quality audit (`workflow/docs/quality-log.md`): Q7, Q1, Q8, Q9 and pattern P2, plus #29 change 5 (one AGENTS.md line per pattern decision). Refactor only, under half a day. No gameplay or feel change. Every existing test stays unchanged and green. #39 (idle per-frame work and hit markers, Q2–Q5) also touches `hit_markers.gd`, `hit_feedback.gd` and `debug_overlay.gd`, so it builds after this one merges.
 

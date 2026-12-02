@@ -1,6 +1,6 @@
 # Idle per-frame work and hit marker storage
 Issue: #39
-Status: approved
+Status: merged (46fa292, 2026-12-02); review r1 3 findings, all minor
 
 Fixes from the 2026-12-01 trial quality audit (`workflow/docs/quality-log.md`): Q2, Q3, Q4, Q5. Refactor only, a few hours. No gameplay or feel change. Every existing test stays unchanged and green. Build after #38 (debug label cleanup) merges: both touch `hit_markers.gd`, `hit_feedback.gd` and `debug_overlay.gd`.
 

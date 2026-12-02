@@ -1,6 +1,6 @@
 # Automatic quality audit every 10 merges
 Issue: #40
-Status: approved
+Status: merged (99c1414, 2026-12-02); review r2 ready to merge
 
 Tooling only, about half a day. Today the audit in `workflow/docs/quality-log.md` runs by hand at each phase gate. This plan runs it automatically every 10 merges through an `auditor` subagent, keeps a manual `/audit` for early runs, and makes /ideas surface what the owner still has to decide. No game code changes.
 
