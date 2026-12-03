@@ -1,34 +1,34 @@
 # Movement Aim Trainer — design
 
-How to read this: nothing about movement is final until it has been played. **Wanted** gets built and judged by feel. **Under consideration** is not decided and not built. **Room to change** is what the code must keep possible either way.
+Nothing about movement is final until it has been played. **Under consideration** is not decided and not built. **Room to change** is what the code must keep possible either way.
 
 ## Pitch
-A first-person **customizable movement aim trainer**. Fast Source-style movement plus aiming practice, where players tune the movement themselves. A change of direction towards courses is under consideration (below).
+A first-person **movement course game**, like Titanfall 2's Gauntlet: run short timed courses as fast as you can while shooting targets on the way. Fast Source-style movement that players can tune themselves.
 
 ## Engine
 Godot 4.7.2+, typed GDScript. Offline single-player, no networking. Movement is built on the SUCC addon (github.com/bearlikelion/SUCC, MIT): extend it from `src/`. If extending gets awkward, copy its script into `src/` (keep the MIT notice). No rewrite.
 
-## Core: movement (wanted)
-Source-style movement that keeps momentum, in the spirit of Titanfall 2. Don't overload it. Get techs working first; balance, cooldowns and charges come later.
+## Core: movement
+Source-style movement that keeps momentum. Get techs working first; balance, cooldowns and charges come later. Few techs, each polished and working with the others, beats many.
 - Run and jump
 - Source-style air strafing and bunny hopping (bhop balance is open)
 - Timed hops, not frame perfect: bhop, slide hop (like Deadlock) and a hop off a wall run that gives extra speed
 - Sliding
 - Wall running
 - Double jump
-- Surfing (SUCC surf, switched on), on surfable surfaces only (see Surfaces). During the down dash window, and maybe shortly after, a surf ramp is bounced off like any surface, then surfs again
-- Down dash: keeps all forward momentum while dashing down. Hitting a surface inside the window bounces by surface angle: flat floor fully inelastic, a ramp of about 45–75° fully elastic, a spectrum between (numbers to be tuned)
+- Surfing (SUCC surf, switched on), on surfable surfaces only (see Surfaces)
+- Down dash: keeps all forward momentum while dashing down. Hitting a hard surface inside the window bounces by surface angle: flat floor fully inelastic, a ramp of about 45–75° fully elastic, a spectrum between (numbers to be tuned). Surfable surfaces don't bounce: you surf on them as usual.
 - Grenade jumps: pull the pin, it explodes after 3 s, can be cooked, can explode in your hand. **Shooting a grenade detonates it at once**
 - Two-arm grapple (see Grapple)
 
-Rocket jumps are replaced by grenade jumps. Few techs, each polished and working with the others, beats many. More techs are out of scope for now.
+Every value that affects feel is a setting (slider), not hard-coded: gravity, movement speed, slide friction, grenade blast radius and strength, and so on.
 
 ### Surfaces
 Every surface is one of two kinds, set on the level piece and shown by its look:
 - **Hard:** you can stand, walk, bhop, slide, wall run and wall jump on it. You never slide off it by surfing.
 - **Surfable:** you can only slide along it (surf). You can't stand on it, wall run on it or wall jump from it, at any angle.
 
-This replaces SUCC's rule that the angle alone decides what is surfable. Open: can the grapple attach to a surfable surface? What does the down dash bounce do on each kind?
+This replaces SUCC's rule that the angle alone decides what is surfable. Open: can the grapple attach to a surfable surface?
 
 ### Grapple
 - Both arms have one, with limited range. The gun is in the right hand, so the left arm is the usual one.
@@ -38,28 +38,37 @@ This replaces SUCC's rule that the angle alone decides what is surfable. Open: c
 - **Gun throw:** throw the gun forward (strength set by holding), use both arms for a stronger pull, then catch the gun in the air. If you miss it, it returns after a few seconds (tunable) and you can't shoot meanwhile. Open: what counts as a catch, and whether the thrown gun can be an anchor.
 - Build order: one arm, then the tension limit and line-of-sight break, then the second arm, then the gun throw. Each step must be playable on its own.
 
-**Players can tune it.** Every value that affects feel is exposed as a setting (sliders), not hard-coded. Examples: gravity, movement speed, slide friction, grenade blast radius and strength.
+## Core: courses
+- **Start gate:** an invisible gate (shown with the F3 debug overlay). Crossing it starts a run: the timer starts and the course's targets spawn. Crossing it again restarts the run. Special cases (crossing it backwards, and so on) are settled in the feature plan.
+- **Finish line:** crossing it ends the run, stops the timer and despawns the targets. You may finish with targets left.
+- **Penalty:** each target not killed adds time, 2 s by default (a slider). A target hit but not killed counts as not killed.
+- **During a run** a killed target stays dead. Restarting (R), falling off or re-crossing the start gate resets the run and its targets.
+- **Targets:** stationary or moving.
+- **Results:** raw time + penalty = final time, plus the best time this session. Saving best times to disk comes with save/load.
+- **HUD:** running timer and targets left. The penalty is added at the finish.
+- **Precision:** the timer counts physics ticks, so runs compare exactly. A gate checks whether the player's path between two ticks crosses it, so high speed can't skip it.
 
 ## Core: aim
-Targets and aim drills played while moving. Raw mouse input, hitscan weapons with infinite range and no damage falloff: Rifle1 (4 shots per second default, slider, hold to fire), Rifle2 (10 shots per second default, tap only) and a laser. Rifle damage per shot = DPS ÷ fire rate, so DPS stays the same when the fire rate changes. Stats, sensitivity and FOV matching to other games.
+Raw mouse input, hitscan weapons with infinite range and no damage falloff: Rifle1 (4 shots per second default, slider, hold to fire), Rifle2 (10 shots per second default, tap only) and a laser. Rifle damage per shot = DPS ÷ fire rate, so DPS stays the same when the fire rate changes. Sensitivity and FOV matching to other games.
 
 ## Core: customisation
 Beyond movement sliders, players can change:
-- Enemy dummies: size, movement speed, gravity
+- Targets: size, movement speed, gravity
 - Crosshair: a builder, or import your own
 - Hitsounds and killsounds
 - Wall, floor and ceiling looks: texture, colour, roughness, transparency, emission
 - Skybox
 
 ## Under consideration (not decided)
-- **Courses as the main game** instead of aim drills, like Titanfall 2's Gauntlet or VHOLUME: go as fast as possible while shooting. Open: do targets give points or gate completion? What does a miss cost?
-- **Target types:** moving, shielded, shooting back (you dodge).
-- **Items,** like Deadlock Street Brawl: pick from a choice after a level, better choices for a better clear. Roguelike-like, but less random somehow. Items should add or build something new, not only change numbers (example: an extra forward dash). They could be anything: guns, movement techs, movement boosts.
-- **Stitched or procedural courses,** after the basic game works.
+- **More target types:** shielded, shooting back (you dodge).
+- **Targets that change the course:** killing one opens a door or breaks a wall.
+- **Stage chains:** several courses in a row (like VHOLUME), with items between stages.
+- **Items,** like Deadlock Street Brawl: pick from a choice after a stage, better choices for a better clear. Items add something new, not only numbers (example: an extra forward dash).
+- **Procedural courses,** after the basic game works.
 - **Tuning against comparable times:** if courses have records, what may players tune?
 
 ## Room to change (code requirements)
-So that a later decision doesn't break the base. Build only what the current feature needs; these say what it must not rule out.
+Build only what the current feature needs; these say what it must not rule out.
 
 **Player and techs**
 1. SUCC stays the base. One player script (`player.gd`, extends SUCC) owns the order things happen in each tick. Each tech is its own file in `src/player/techs/`.
@@ -78,7 +87,7 @@ So that a later decision doesn't break the base. Build only what the current fea
 **Weapons, targets and levels**
 
 10. A weapon can be swapped, added, or missing for a while (the thrown gun). Anything shootable takes hits through one contract (`take_hit`), so shields can refuse or change a hit, and grenades can be detonated by a shot. Nothing blocks the player taking damage later.
-11. A level is geometry and targets. Timer, score, win rules and restart points live outside it, so drills, courses and modes reuse levels.
+11. A level is geometry, targets and gates. The run (timer, penalty, results, restart) lives outside it, so courses, stage chains and modes reuse levels. A run result is plain data, so a stage chain can add results up.
 12. Level pieces work wherever they are placed (no fixed world positions), so they could be stitched together later. Any randomness takes a seed.
 
 **Proof**

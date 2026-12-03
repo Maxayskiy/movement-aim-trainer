@@ -1,6 +1,6 @@
 # Movement aim trainer
 
-First-person movement aim trainer in Godot 4.7.2+ (typed GDScript). Source-style movement on top of the SUCC addon. Vision: workflow/docs/design.md. Build order: workflow/docs/roadmap.md.
+First-person movement course game (timed courses with targets, like Titanfall 2's Gauntlet) in Godot 4.7.2+ (typed GDScript). Source-style movement on top of the SUCC addon. Vision: workflow/docs/design.md. Build order: workflow/docs/roadmap.md.
 
 ## Check your work
 - Run `powershell -NoProfile -ExecutionPolicy Bypass -File workflow/tools/check.ps1` after every step. It must pass before you say you're done.
@@ -39,7 +39,6 @@ Every feature or bug starts as a GitHub issue. Its number, padded to 3 digits (`
 - Review reports: `workflow/reviews/NNN-slug-r<round>.md` (`workflow/reviews/012-bhop-r1.md`).
 - Commits: Conventional Commits, `type(scope): summary (#N)`, e.g. `feat(movement): add bhop speed cap (#12)`. Types: feat, fix, test, docs, refactor, chore. Scopes: movement, aim, ui, debug, tools, docs, plans, quality (quality-log commits). Work with no issue (setup, chores) leaves out `(#N)`.
 - Merge to main: the merge commit message ends with `Closes #N`, so GitHub closes the issue on push.
-- Use 3 digits only in file and branch names. In commit messages and issue text, write `#12`, GitHub's own form.
 
 ## Review
 Reviews follow `.agents/skills/review/SKILL.md` and the rules in workflow/REVIEW.md. Reports go to `workflow/reviews/NNN-slug-r<round>.md` (see Naming).
