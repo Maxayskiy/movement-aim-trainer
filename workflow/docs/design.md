@@ -6,7 +6,7 @@ How to read this: nothing about movement is final until it has been played. **Wa
 A first-person **customizable movement aim trainer**. Fast Source-style movement plus aiming practice, where players tune the movement themselves. A change of direction towards courses is under consideration (below).
 
 ## Engine
-Godot 4.7.2+, typed GDScript. Movement is built on the SUCC addon (github.com/bearlikelion/SUCC, MIT): extend it from `src/`. If extending gets awkward, copy its script into `src/` (keep the MIT notice). No rewrite.
+Godot 4.7.2+, typed GDScript. Offline single-player, no networking. Movement is built on the SUCC addon (github.com/bearlikelion/SUCC, MIT): extend it from `src/`. If extending gets awkward, copy its script into `src/` (keep the MIT notice). No rewrite.
 
 ## Core: movement (wanted)
 Source-style movement that keeps momentum, in the spirit of Titanfall 2. Don't overload it. Get techs working first; balance, cooldowns and charges come later.
@@ -16,12 +16,27 @@ Source-style movement that keeps momentum, in the spirit of Titanfall 2. Don't o
 - Sliding
 - Wall running
 - Double jump
-- Surfing (SUCC surf, switched on). During the down dash window, and maybe shortly after, a surf ramp is bounced off like any surface, then surfs again
+- Surfing (SUCC surf, switched on), on surfable surfaces only (see Surfaces). During the down dash window, and maybe shortly after, a surf ramp is bounced off like any surface, then surfs again
 - Down dash: keeps all forward momentum while dashing down. Hitting a surface inside the window bounces by surface angle: flat floor fully inelastic, a ramp of about 45–75° fully elastic, a spectrum between (numbers to be tuned)
-- Grenade jumps: pull the pin, it explodes after 3 s, can be cooked, can explode in your hand
-- Grapple that keeps momentum and retracts on a button press (open: rope swing, or stick into a surface and pull; core tech or item)
+- Grenade jumps: pull the pin, it explodes after 3 s, can be cooked, can explode in your hand. **Shooting a grenade detonates it at once**
+- Two-arm grapple (see Grapple)
 
-Rocket jumps are replaced by grenade jumps.
+Rocket jumps are replaced by grenade jumps. Few techs, each polished and working with the others, beats many. More techs are out of scope for now.
+
+### Surfaces
+Every surface is one of two kinds, set on the level piece and shown by its look:
+- **Hard:** you can stand, walk, bhop, slide, wall run and wall jump on it. You never slide off it by surfing.
+- **Surfable:** you can only slide along it (surf). You can't stand on it, wall run on it or wall jump from it, at any angle.
+
+This replaces SUCC's rule that the angle alone decides what is surfable. Open: can the grapple attach to a surfable surface? What does the down dash bounce do on each kind?
+
+### Grapple
+- Both arms have one, with limited range. The gun is in the right hand, so the left arm is the usual one.
+- **Pull:** retracting pulls you towards the anchor, then the grapple lets go. The result is a boost of speed.
+- **Turning:** you can hold on to turn around a pole. The cable is rigid. Tension grows with speed squared ÷ turn radius, and above a limit the grapple detaches, so fast tight turns pull free (limit and a maximum hold time are sliders). No other speed loss is planned.
+- **Cable and walls:** the cable doesn't collide with geometry. If something blocks the line to the anchor, the grapple detaches. Wrapping around corners is not planned.
+- **Gun throw:** throw the gun forward (strength set by holding), use both arms for a stronger pull, then catch the gun in the air. If you miss it, it returns after a few seconds (tunable) and you can't shoot meanwhile. Open: what counts as a catch, and whether the thrown gun can be an anchor.
+- Build order: one arm, then the tension limit and line-of-sight break, then the second arm, then the gun throw. Each step must be playable on its own.
 
 **Players can tune it.** Every value that affects feel is exposed as a setting (sliders), not hard-coded. Examples: gravity, movement speed, slide friction, grenade blast radius and strength.
 
@@ -50,7 +65,7 @@ So that a later decision doesn't break the base. Build only what the current fea
 1. SUCC stays the base. One player script (`player.gd`, extends SUCC) owns the order things happen in each tick. Each tech is its own file in `src/player/techs/`.
 2. Any tech can be added, removed or switched off, also during play (items may grant them, even a second kind of dash). The rest keeps working.
 3. Techs don't reach into each other. Which tech controls movement, and which can run alongside it (grapple while surfing), is decided in one place.
-4. Contacts are handled in one place. Every tech can get the velocity from before the impact and the surface normal. Floor, surf ramp, wall and bounce are decided there, and a tech can change the answer for a while (the down dash window).
+4. Contacts are handled in one place. Every tech can get the velocity from before the impact and the surface normal. Surface kind (hard or surfable), floor, surf ramp, wall and bounce are decided there, and a tech can change the answer for a while (the down dash window).
 5. Timed hops share one timing helper, counted in ticks. Each tech sets its own window and bonus.
 6. No tech assumes unlimited or single use. "Can I use this?", spending and refilling are separate steps, so charges and cooldowns can be added later.
 
@@ -62,7 +77,7 @@ So that a later decision doesn't break the base. Build only what the current fea
 
 **Weapons, targets and levels**
 
-10. A weapon can be swapped or added. Anything shootable takes hits through one contract (`take_hit`), so shields can refuse or change a hit. Nothing blocks the player taking damage later.
+10. A weapon can be swapped, added, or missing for a while (the thrown gun). Anything shootable takes hits through one contract (`take_hit`), so shields can refuse or change a hit, and grenades can be detonated by a shot. Nothing blocks the player taking damage later.
 11. A level is geometry and targets. Timer, score, win rules and restart points live outside it, so drills, courses and modes reuse levels.
 12. Level pieces work wherever they are placed (no fixed world positions), so they could be stitched together later. Any randomness takes a seed.
 

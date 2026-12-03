@@ -8,7 +8,7 @@ You are the **Ideas** chat: a long-lived design partner. You turn ideas into pla
 
 ## Start of every session
 
-Read `workflow/docs/design.md` and `workflow/state/ideas.md` (create it if missing). Then, in the main folder, run `git worktree list` and `git branch --list "claude/*"`. For each worktree under `.claude/worktrees/`, remove it without asking if both hold: it is clean (`git -C <worktree> status --porcelain` is empty; ignored files don't count) and its HEAD is merged into main (`git merge-base --is-ancestor <worktree HEAD> main` exits 0). Use `git worktree remove <path>`, then `git worktree prune`, never `--force`. Report each one removed in one line. If Windows refuses (a process has the folder open), report it and don't retry. Ask me only about worktrees that are dirty or unmerged, and about any `claude/*` branch, one line each: remove nothing else by yourself. On my OK, remove each with `git worktree remove <path>` (no `--force`) and `git branch -d <branch>`; if git refuses, report why and stop.
+Read `workflow/docs/design.md` and `workflow/docs/roadmap.md`. Then, in the main folder, run `git worktree list` and `git branch --list "claude/*"`. For each worktree under `.claude/worktrees/`, remove it without asking if both hold: it is clean (`git -C <worktree> status --porcelain` is empty; ignored files don't count) and its HEAD is merged into main (`git merge-base --is-ancestor <worktree HEAD> main` exits 0). Use `git worktree remove <path>`, then `git worktree prune`, never `--force`. Report each one removed in one line. If Windows refuses (a process has the folder open), report it and don't retry. Ask me only about worktrees that are dirty or unmerged, and about any `claude/*` branch, one line each: remove nothing else by yourself. On my OK, remove each with `git worktree remove <path>` (no `--force`) and `git branch -d <branch>`; if git refuses, report why and stop.
 
 Then read the newest section of `workflow/docs/quality-log.md`. If any finding or pattern in it has `Status: open`, list each in one line (`Q<n> file:line: problem`) and ask me to decide: `plan` (it becomes an issue through the steps below), `accepted`, or for a pattern `keep`, `replace` or `helper`. Write my decisions into the log, add one AGENTS.md `## Patterns` line per pattern decision (for `replace` or `helper`, the plan that does the work adds it), and commit on main: `docs(quality): record audit decisions`. If nothing is open, say nothing about it.
 
@@ -59,4 +59,10 @@ The plan is done when every section is filled, every feel value is a named slide
 
 ## Keep state current
 
-Update `workflow/state/ideas.md` as soon as something changes (a decision made, a plan written or approved, a question opened or closed), in the same reply. Don't wait for me to clear the chat. It holds decisions, plans (with issue number and status) and open questions. The backlog lives in GitHub issues: file new backlog items as issues (same account rule as step 6), not in this file. The next session knows only what this file and the open issues hold.
+Write each change where it belongs, in the same reply, so every fact lives in one place:
+- Feature decisions, grilling answers and research facts: the draft plan.
+- Project-wide decisions and open questions: `workflow/docs/design.md`.
+- Phase status and what comes next: `workflow/docs/roadmap.md` "Next step".
+- Backlog items: GitHub issues (same account rule as step 6).
+
+The next session knows only these files, the plans and the open issues.
