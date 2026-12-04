@@ -15,6 +15,9 @@
 [ext_resource type="Material" path="res://levels/movement_course/materials/surf.tres" id="m_surf"]
 [ext_resource type="PackedScene" path="res://src/player/player.tscn" id="player"]
 [ext_resource type="Theme" path="res://assets/ui/hud_theme.tres" id="theme"]
+[ext_resource type="Script" uid="uid://day3djgkkg36x" path="res://src/run/course_gate.gd" id="gate"]
+[ext_resource type="Script" uid="uid://81aypycsao2f" path="res://src/run/course_run.gd" id="run"]
+[ext_resource type="Script" uid="uid://b03lgqp72018m" path="res://src/ui/run_timer_label.gd" id="timer"]
 
 [sub_resource type="ProceduralSkyMaterial" id="Sky_Mat"]
 sky_top_color = Color(0.13, 0.18, 0.28, 1)
@@ -814,6 +817,25 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54, 0, -70)
 [node name="Dummy60" parent="Targets" unique_id=1269786242 instance=ExtResource("dummy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 0, -90)
 
+[node name="Gates" type="Node3D" parent="." unique_id=1730042001]
+
+[node name="StartGate" type="Node3D" parent="Gates" unique_id=1730042002]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6, 0, 0)
+script = ExtResource("gate")
+
+[node name="FinishGate" type="Node3D" parent="Gates" unique_id=1730042003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80, 0, -92)
+script = ExtResource("gate")
+kind = 1
+size = Vector2(13, 10)
+
+[node name="CourseRun" type="Node" parent="." unique_id=1730042004 node_paths=PackedStringArray("start_gate", "finish_gate", "tracked", "respawn")]
+script = ExtResource("run")
+start_gate = NodePath("../Gates/StartGate")
+finish_gate = NodePath("../Gates/FinishGate")
+tracked = NodePath("../Player/Collision")
+respawn = NodePath("../Player/Respawn")
+
 [node name="UI" type="CanvasLayer" parent="." unique_id=624696118]
 
 [node name="HUD" type="Control" parent="UI" unique_id=1885234041]
@@ -842,3 +864,21 @@ theme_type_variation = &"HUDCrosshair"
 text = "+"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="RunTimer" type="Label" parent="UI/HUD" unique_id=1730042005 node_paths=PackedStringArray("run")]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = 80.0
+offset_right = 200.0
+offset_bottom = 80.0
+grow_horizontal = 2
+mouse_filter = 2
+text = "0:00.00"
+horizontal_alignment = 1
+script = ExtResource("timer")
+run = NodePath("../../../CourseRun")
