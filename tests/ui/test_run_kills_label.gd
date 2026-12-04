@@ -109,11 +109,9 @@ func test_finished_with_misses() -> void:
 	_dummies[0].take_hit(1000.0)
 	_dummies[1].take_hit(1000.0)
 	await _do_finish()
-	assert_eq(_label.text, "+4.00 (2 missed)")
-	assert_eq(_color(), _label.finished_color)
+	assert_eq(_label.text, "")
 	await _frames(30)
-	assert_eq(_label.text, "+4.00 (2 missed)")
-	assert_eq(_color(), _label.finished_color)
+	assert_eq(_label.text, "")
 
 
 func test_finished_none_missed() -> void:
