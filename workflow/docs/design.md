@@ -49,7 +49,7 @@ This replaces SUCC's rule that the angle alone decides what is surfable. Open: c
 - **Precision:** the timer counts physics ticks, so runs compare exactly. A gate checks whether the player's path between two ticks crosses it, so high speed can't skip it.
 
 ## Core: aim
-Raw mouse input, hitscan weapons with infinite range and no damage falloff: Rifle1 (4 shots per second default, slider, hold to fire), Rifle2 (10 shots per second default, tap only) and a laser. Rifle damage per shot = DPS ÷ fire rate, so DPS stays the same when the fire rate changes. Sensitivity and FOV matching to other games.
+Raw mouse input, hitscan weapons with infinite range and no damage falloff: Rifle1 (4 shots per second default, slider, hold to fire), Rifle2 (10 shots per second default, tap only) and a laser. Rifle damage per shot = DPS ÷ fire rate, so DPS stays the same when the fire rate changes. Sensitivity works like TF2: one sensitivity value × 0.022° per mouse count, so a TF2 or CS sensitivity carries over unchanged. FOV is one value plus its type (horizontal at 4:3 like TF2 and Apex, horizontal at 16:9, or vertical), default 110 horizontal at 4:3.
 
 ## Core: customisation
 Beyond movement sliders, players can change:
