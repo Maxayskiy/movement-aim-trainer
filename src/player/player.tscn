@@ -10,6 +10,8 @@
 [ext_resource type="Resource" path="res://src/weapons/rifle1_config.tres" id="8_rifle1"]
 [ext_resource type="Script" path="res://src/debug/hit_markers.gd" id="9_markers"]
 [ext_resource type="PackedScene" path="res://src/ui/hit_feedback.tscn" id="10_feedback"]
+[ext_resource type="Script" path="res://src/player/aim_setup.gd" id="11_aim"]
+[ext_resource type="Resource" path="res://src/player/aim_settings.tres" id="12_aimcfg"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1"]
 size = Vector3(0.813, 1.829, 0.813)
@@ -76,8 +78,13 @@ script = ExtResource("4_respawn")
 [node name="InputSetup" type="Node" parent="." unique_id=200100002]
 script = ExtResource("5_input")
 
-[node name="DebugOverlay" parent="." unique_id=200100003 node_paths=PackedStringArray("respawn") instance=ExtResource("6_overlay")]
+[node name="AimSetup" type="Node" parent="." unique_id=200100090]
+script = ExtResource("11_aim")
+settings = ExtResource("12_aimcfg")
+
+[node name="DebugOverlay" parent="." unique_id=200100003 node_paths=PackedStringArray("respawn", "aim_setup") instance=ExtResource("6_overlay")]
 respawn = NodePath("../Respawn")
+aim_setup = NodePath("../AimSetup")
 
 [node name="Rifle" type="Node" parent="." unique_id=200100004]
 script = ExtResource("7_rifle")

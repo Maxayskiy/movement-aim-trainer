@@ -20,6 +20,8 @@ const KEY_ACTIONS: Dictionary[String, String] = {
 
 ## Resets the hop tracker on respawn. Null: no reset.
 @export var respawn: PlayerRespawn
+## Source of the sens and fov lines. Null: both show a dash.
+@export var aim_setup: PlayerAimSetup
 @export var start_visible: bool = true
 @export var show_speedometer: bool = true
 @export_range(10, 48) var panel_font_size: int = 18
@@ -140,6 +142,15 @@ func _build_stats() -> String:
 	lines.append(_line("process", "%.2f ms" % _process_ms if has else NO_VALUE))
 	lines.append(_line("physics", "%.2f ms" % _physics_ms if has else NO_VALUE))
 	lines.append(_line("ticks/s", "%d" % roundi(sampler.ticks_per_second) if has else NO_VALUE))
+	var sens: String = NO_VALUE
+	var fov: String = NO_VALUE
+	if aim_setup != null and aim_setup.settings != null:
+		var aim: AimSettings = aim_setup.settings
+		var size: Vector2 = get_viewport().get_visible_rect().size
+		sens = "%.2f" % aim.sensitivity
+		fov = FovMath.describe(aim.fov, aim.fov_type, size.x / size.y)
+	lines.append(_line("sens", sens))
+	lines.append(_line("fov", fov))
 	return "\n".join(lines)
 
 
