@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AimSettings" format=3]
+
+[ext_resource type="Script" path="res://src/player/aim_settings.gd" id="1_aim"]
+
+[resource]
+script = ExtResource("1_aim")
+sensitivity = 3.0
+fov = 110.0
+fov_type = 0
+invert_y = false
