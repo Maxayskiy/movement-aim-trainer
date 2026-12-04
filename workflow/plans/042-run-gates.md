@@ -42,7 +42,7 @@ Facts this plan relies on:
     - `run_reset` when a backwards start crossing or a respawn moves a running or finished run to idle. Nothing is emitted when the run is already idle.
 11. **Run result** (design.md rule 11). `RunResult` is plain data: `raw_ticks: int`, `tick_rate: int` (the physics ticks per second at the finish) and `seconds() -> float`. A later stage chain can list and add up results.
 12. **Timer text.** `m:ss.mm`, truncated, never rounded: centiseconds = ticks × 100 ÷ tick_rate in integer division. Minutes grow past 9 (`10:00.00`). Examples at 128 Hz: 0 → `0:00.00`, 127 → `0:00.99`, 128 → `0:01.00`, 1 234 → `0:09.64`, 7 680 → `1:00.00`, 76 800 → `10:00.00`.
-13. **Timer display.** A label centred horizontally, `offset_top` px below the screen centre. The default puts it just under the speedometer. It is always visible, also when the speedometer or F3 panel is hidden. While idle it shows `0:00.00`. While running it shows the live time (current tick − start tick). While finished it shows the raw time.
+13. **Timer display.** A label centred horizontally, `top_offset` px below the screen centre. The default puts it just under the speedometer. It is always visible, also when the speedometer or F3 panel is hidden. While idle it shows `0:00.00`. While running it shows the live time (current tick − start tick). While finished it shows the raw time.
 14. **Timer colour.** Idle: `idle_color` (slightly grey). Running: `running_color` (brighter grey, not quite white). Finished: `finished_color`, a placeholder (white) that #20 will replace. All three are read every frame, so edits apply live.
 15. **Debug view.** In the game, a gate is invisible unless the F3 panel is open. Then it shows as a see-through, unshaded quad of its rectangle (green for start, red for finish) with an arrow from its centre pointing forward. In the editor it always shows, so gates can be placed. Gates have no collision: the player passes through, and shots pass through.
 16. **Course layout (temporary until #21).**
@@ -76,7 +76,7 @@ New, in `src/run/`:
   - On `respawned`: `clock.reset()` (emit `run_reset` if it returned true), then P0 = the tracked position (behaviour 8).
 - `src/ui/run_timer_label.gd`: `class_name RunTimerLabel extends Label`.
   - `@export var run: CourseRun` and the Sliders below.
-  - `_process`: sets the text from `RunTimeFormat.format(run.elapsed_ticks(), Engine.physics_ticks_per_second)` and the colour by `run.clock.state`, and applies `offset_top` and the font size only when they change (a `_last_*` cache).
+  - `_process`: sets the text from `RunTimeFormat.format(run.elapsed_ticks(), Engine.physics_ticks_per_second)` and the colour by `run.clock.state`, and applies `top_offset` (to both `offset_top` and `offset_bottom`, like the speedometer) and the font size only when they change (a `_last_*` cache).
   - If `run` is null it shows `0:00.00` in `idle_color` and raises no error.
 - Tests: see How to test.
 
@@ -92,7 +92,7 @@ Not touched: `src/player/` (including `respawn.gd`), `src/debug/`, every existin
 | Name | Where | Default | Range | Notes |
 |---|---|---|---|---|
 | `size` | `CourseGate` | 8 × 6 m | 0.5–100 m each | Per gate, set in the level. |
-| `offset_top` | `RunTimerLabel` | 80 px | 0–500, step 1 | Below the screen centre; the speedometer's top is at 40 px with a 28 px font. |
+| `top_offset` | `RunTimerLabel` | 80 px | 0–500, step 1 | Below the screen centre. Not `offset_top`: `Label` already has that property. Sets both `offset_top` and `offset_bottom`; the speedometer's top is at 40 px with a 28 px font. |
 | `font_size` | `RunTimerLabel` | 28 | 12–96, step 1 | |
 | `idle_color` | `RunTimerLabel` | (0.6, 0.6, 0.6, 1) | any | Slightly grey. |
 | `running_color` | `RunTimerLabel` | (0.85, 0.85, 0.85, 1) | any | Brighter grey, not quite white. |
@@ -137,10 +137,11 @@ Run `powershell -NoProfile -ExecutionPolicy Bypass -File workflow/tools/check.ps
 - **Fall:** drop the player below −30 m during a run: `run_reset`, IDLE. (7)
 
 **`tests/ui/test_run_timer_label.gd`** (a `CourseRun` scene as above plus a `RunTimerLabel` with `run` set):
+- `test_default_layout`: a new label has `top_offset` 80 and font size 28. (13, Sliders)
 - Idle: text `0:00.00`, colour `idle_color`. (13, 14)
 - Running: after starting and waiting 128 ticks, the text is `0:01.00` (or `0:01.01` if a frame of the label passes between the tick and the read; assert the text equals `format(run.elapsed_ticks(), 128)`). Colour `running_color`. (13, 14)
 - Finished: text = `format(result.raw_ticks, 128)`, colour `finished_color`, and the same 30 frames later. (13, 14)
-- Live: change `running_color` while running; the next frame uses it. Change `offset_top` to 120; the label's `offset_top` is 120. (14, Sliders)
+- Live: change `running_color` while running; the next frame uses it. Change `top_offset` to 120; the label's `offset_top` and `offset_bottom` are 120. (14, Sliders)
 - No run: `run` null, no error, text `0:00.00`. (13)
 
 **`tests/movement/test_course_gates.gd`** (loads `movement_course.tscn`):
