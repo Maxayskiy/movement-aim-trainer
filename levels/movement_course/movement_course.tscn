@@ -21,6 +21,8 @@
 [ext_resource type="Script" uid="uid://cp38v70x7wb4b" path="res://src/run/run_targets.gd" id="run_targets"]
 [ext_resource type="Resource" path="res://src/targets/run_dummy_config.tres" id="run_dummy_cfg"]
 [ext_resource type="Script" uid="uid://j1e31h8c0r30" path="res://src/ui/run_kills_label.gd" id="kills"]
+[ext_resource type="Script" path="res://src/run/run_results.gd" id="results"]
+[ext_resource type="PackedScene" path="res://src/ui/run_results_panel.tscn" id="results_panel"]
 
 [sub_resource type="ProceduralSkyMaterial" id="Sky_Mat"]
 sky_top_color = Color(0.13, 0.18, 0.28, 1)
@@ -859,6 +861,10 @@ tracked = NodePath("../Player/Collision")
 respawn = NodePath("../Player/Respawn")
 targets = NodePath("../RunTargets")
 
+[node name="RunResults" type="Node" parent="." node_paths=PackedStringArray("run")]
+script = ExtResource("results")
+run = NodePath("../CourseRun")
+
 [node name="UI" type="CanvasLayer" parent="." unique_id=624696118]
 
 [node name="HUD" type="Control" parent="UI" unique_id=1885234041]
@@ -922,3 +928,7 @@ mouse_filter = 2
 horizontal_alignment = 1
 script = ExtResource("kills")
 run = NodePath("../../../CourseRun")
+
+[node name="ResultsPanel" parent="UI/HUD" node_paths=PackedStringArray("results") instance=ExtResource("results_panel")]
+layout_mode = 1
+results = NodePath("../../../RunResults")

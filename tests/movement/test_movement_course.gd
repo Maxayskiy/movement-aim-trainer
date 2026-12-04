@@ -35,7 +35,7 @@ func test_main_scene_is_course() -> void:
 	var main: String = ProjectSettings.get_setting("application/run/main_scene")
 	if main.begins_with("uid://"):
 		main = ResourceUID.uid_to_path(main)
-	assert_eq(main, COURSE_PATH)
+	assert_eq(main, "res://levels/course_01/course_01.tscn")
 	assert_false(ResourceLoader.exists(OLD_COURSE_PATH), "demo course deleted")
 
 
