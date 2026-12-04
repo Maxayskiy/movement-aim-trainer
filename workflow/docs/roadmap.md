@@ -53,15 +53,14 @@ Pick a phase's contents when it starts, in the Ideas chat, using what earlier ph
 
 ## Next step
 
-- **Now:** phase 2, started before the phase 1 gate. Done: #16 rifle, #17 static dummy, #18 hit feedback.
+- **Now:** phase 2, started before the phase 1 gate. Done: #16 rifle, #17 static dummy, #18 hit feedback, #42 gates, run timer and restart.
 - **Phase 2 order:**
-  1. #42 start and finish gates, run timer and restart (plan approved, ready to build)
-  2. Targets in a run: spawn at the start gate, stay dead when killed, despawn at the finish; 2 s penalty per target not killed (new issue)
-  3. #19 moving target
-  4. #21 first timed course
-  5. #20 run results and session best
-  6. #22 raw input, sensitivity and FOV
-  7. #24 crosshair settings
-  8. Target contract and weapon prep: `take_hit` results beyond health (shields, grenades), detachable rifle (gun throw) (new issue)
-  9. #15 tuning panel, then the phase 1 gate playtest
+  1. Targets in a run: spawn at the start gate, stay dead when killed, despawn at the finish; 2 s penalty per target not killed (new issue)
+  2. #19 moving target
+  3. #21 first timed course
+  4. #20 run results and session best
+  5. #22 raw input, sensitivity and FOV
+  6. #24 crosshair settings
+  7. Target contract and weapon prep: `take_hit` results beyond health (shields, grenades), detachable rifle (gun throw) (new issue)
+  8. #15 tuning panel, then the phase 1 gate playtest
 - **Deferred to phase 6:** #23 laser, #26 Rifle2 and weapon switching, #27 headshots, #25 shot sound and view model.
