@@ -1,7 +1,8 @@
 class_name RunTimerLabel
 extends Label
 ## The run timer on the HUD, under the speedometer: CourseRun's time in m:ss.mm,
-## coloured by the run state. Always visible. Reads its sliders every frame.
+## coloured by the run state. Finished: the final time, penalty included.
+## Always visible. Reads its sliders every frame.
 
 ## The run whose time this label shows. Null: shows 0:00.00.
 @export var run: CourseRun
@@ -39,6 +40,9 @@ func _update() -> void:
 				color = running_color
 			RunClock.State.FINISHED:
 				color = finished_color
+				# The final time: raw plus the missed-target penalty.
+				if run.last_result != null:
+					ticks = run.last_result.final_ticks()
 	if ticks != _last_ticks:
 		_last_ticks = ticks
 		text = RunTimeFormat.format(ticks, Engine.physics_ticks_per_second)

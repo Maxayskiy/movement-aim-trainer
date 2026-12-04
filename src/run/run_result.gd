@@ -6,6 +6,12 @@ extends RefCounted
 var raw_ticks: int = 0
 ## Physics ticks per second at the finish.
 var tick_rate: int = 128
+## Run targets in the level (0: no targets).
+var targets_total: int = 0
+## Run targets killed during the run.
+var targets_killed: int = 0
+## Time added for targets not killed.
+var penalty_ticks: int = 0
 
 
 func _init(ticks: int = 0, rate: int = 128) -> void:
@@ -15,3 +21,12 @@ func _init(ticks: int = 0, rate: int = 128) -> void:
 
 func seconds() -> float:
 	return float(raw_ticks) / float(tick_rate)
+
+
+func missed() -> int:
+	return targets_total - targets_killed
+
+
+## Raw time plus the penalty.
+func final_ticks() -> int:
+	return raw_ticks + penalty_ticks

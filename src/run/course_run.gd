@@ -19,8 +19,15 @@ const PHYSICS_PRIORITY: int = 100
 @export var tracked: Node3D
 ## Resets the run on respawn. Null: no respawn reset.
 @export var respawn: PlayerRespawn
+## The run's targets: spawned on start, despawned on finish and reset.
+## Null: no targets.
+@export var targets: RunTargets
+## Seconds added per target not killed. Read at the finish.
+@export_range(0.0, 10.0, 0.1) var miss_penalty_seconds: float = 2.0
 
 var clock: RunClock = RunClock.new()
+## The result of the current finish while FINISHED, otherwise null.
+var last_result: RunResult
 
 ## The tracked position at the end of the last tick (P0).
 var _last_position: Vector3
@@ -46,6 +53,9 @@ func _physics_process(_delta: float) -> void:
 	var tick: int = Engine.get_physics_frames()
 	match _crossing(start_gate, now):
 		GateCrossing.Direction.FORWARD:
+			if targets != null:
+				targets.spawn_all()
+			last_result = null
 			clock.start(tick)
 			run_started.emit(tick)
 		GateCrossing.Direction.BACKWARD:
@@ -53,8 +63,19 @@ func _physics_process(_delta: float) -> void:
 	if _crossing(finish_gate, now) == GateCrossing.Direction.FORWARD:
 		var result: RunResult = clock.finish(tick)
 		if result != null:
-			run_finished.emit(result)
+			_finish(result)
 	_last_position = now
+
+
+func _finish(result: RunResult) -> void:
+	if targets != null:
+		result.targets_total = targets.total
+		result.targets_killed = targets.killed
+	result.penalty_ticks = RunPenalty.ticks(result.missed(), miss_penalty_seconds, result.tick_rate)
+	last_result = result
+	if targets != null:
+		targets.despawn_all()
+	run_finished.emit(result)
 
 
 func _crossing(gate: CourseGate, now: Vector3) -> GateCrossing.Direction:
@@ -62,6 +83,9 @@ func _crossing(gate: CourseGate, now: Vector3) -> GateCrossing.Direction:
 
 
 func _reset() -> void:
+	if targets != null:
+		targets.despawn_all()
+	last_result = null
 	if clock.reset():
 		run_reset.emit()
 
