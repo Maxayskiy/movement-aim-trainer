@@ -55,7 +55,7 @@ Pick a phase's contents when it starts, in the Ideas chat, using what earlier ph
 
 - **Now:** phase 2, started before the phase 1 gate. Done: #16 rifle, #17 static dummy, #18 hit feedback.
 - **Phase 2 order:**
-  1. Start and finish gates, run timer and restart (new issue)
+  1. #42 start and finish gates, run timer and restart (plan approved, ready to build)
   2. Targets in a run: spawn at the start gate, stay dead when killed, despawn at the finish; 2 s penalty per target not killed (new issue)
   3. #19 moving target
   4. #21 first timed course

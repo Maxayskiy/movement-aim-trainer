@@ -62,7 +62,7 @@ Beyond movement sliders, players can change:
 ## Under consideration (not decided)
 - **More target types:** shielded, shooting back (you dodge).
 - **Targets that change the course:** killing one opens a door or breaks a wall.
-- **Stage chains:** several courses in a row (like VHOLUME), with items between stages.
+- **Stage chains:** several courses in a row (like VHOLUME), with items between stages. Likely shows each stage's time and a running total (10 s + 5 s + 5 s = 20 s).
 - **Items,** like Deadlock Street Brawl: pick from a choice after a stage, better choices for a better clear. Items add something new, not only numbers (example: an extra forward dash).
 - **Procedural courses,** after the basic game works.
 - **Tuning against comparable times:** if courses have records, what may players tune?
