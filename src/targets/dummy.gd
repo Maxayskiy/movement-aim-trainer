@@ -3,6 +3,8 @@ extends StaticBody3D
 ## A static capsule target. Rifle shots call take_hit. At 0 health it hides,
 ## stops colliding and comes back after the config's respawn delay.
 ## Its origin is at its feet. Health logic is in TargetHealth.
+## A run-owned dummy (set by RunTargets) never respawns by itself: the run
+## calls spawn() and despawn().
 
 ## Every hit that counts. damage has overkill removed.
 signal damaged(damage: float, health_left: float)
@@ -17,6 +19,8 @@ signal resized(height: float)
 @export var config: DummyConfig
 
 var health: TargetHealth = TargetHealth.new()
+## Set by RunTargets. True: no auto-respawn; only spawn() brings it back.
+var run_owned: bool = false
 
 var _shape: CapsuleShape3D
 var _mesh: CapsuleMesh
@@ -67,10 +71,25 @@ func take_hit(damage: float) -> TargetHealth.Result:
 
 func _physics_process(_delta: float) -> void:
 	_sync_config()
+	if run_owned:
+		return
 	if health.tick(Engine.get_physics_frames()):
 		visible = true
 		_collision.disabled = false
 		respawned.emit()
+
+
+## Alive at full health, visible, colliding. Emits nothing.
+func spawn() -> void:
+	health.reset()
+	visible = true
+	_collision.disabled = false
+
+
+## Hidden, not colliding. Health is unchanged. Emits nothing.
+func despawn() -> void:
+	visible = false
+	_collision.disabled = true
 
 
 func _sync_config() -> void:
