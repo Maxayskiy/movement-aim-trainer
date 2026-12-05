@@ -5,7 +5,7 @@ extends RefCounted
 ## Finish tick - start tick.
 var raw_ticks: int = 0
 ## Physics ticks per second at the finish.
-var tick_rate: int = 128
+var tick_rate: int = Engine.physics_ticks_per_second
 ## Run targets in the level (0: no targets).
 var targets_total: int = 0
 ## Run targets killed during the run.
@@ -14,7 +14,7 @@ var targets_killed: int = 0
 var penalty_ticks: int = 0
 
 
-func _init(ticks: int = 0, rate: int = 128) -> void:
+func _init(ticks: int = 0, rate: int = Engine.physics_ticks_per_second) -> void:
 	raw_ticks = ticks
 	tick_rate = rate
 
