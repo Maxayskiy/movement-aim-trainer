@@ -55,7 +55,7 @@ Pick a phase's contents when it starts, in the Ideas chat, using what earlier ph
 
 - **Now:** phase 2, started before the phase 1 gate. Done: #16 rifle, #17 static dummy, #18 hit feedback, #42 gates, run timer and restart, #43 targets in a run, #21 first timed course with results, #22 raw input, sensitivity and FOV.
 - **Phase 2 order:**
-  1. #24 crosshair settings
+  1. #24 PNG crosshair (plan approved: `workflow/plans/024-png-crosshair.md`)
   2. Target contract and weapon prep: `take_hit` results beyond health (shields, grenades), detachable rifle (gun throw) (new issue)
   3. #15 tuning panel, then the phase 1 gate playtest
 - **Set aside (phase 2, order not decided):** #19 moving target. The first course uses static targets.
