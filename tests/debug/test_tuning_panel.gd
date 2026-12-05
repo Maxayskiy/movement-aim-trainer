@@ -147,3 +147,17 @@ func test_edits_stay_in_the_session() -> void:
 	assert_eq(cached.gravity, _file.gravity, "file value unchanged")
 	_player.get_node("Respawn").call("respawn")
 	assert_almost_eq(_config.gravity, 400.0 / SUCCConfig.SOURCE_MULT, VALUE_TOL)
+
+
+func test_escape_closes_while_a_number_box_has_focus() -> void:
+	_press("toggle_tuning")
+	var row: TuningRow = _panel.row_for(&"gravity")
+	row.edit.grab_focus()
+	assert_true(row.edit.has_focus(), "number box focused")
+	var event: InputEventKey = InputEventKey.new()
+	event.keycode = KEY_ESCAPE
+	event.physical_keycode = KEY_ESCAPE
+	event.pressed = true
+	Input.parse_input_event(event)
+	Input.flush_buffered_events()
+	assert_false(_panel.is_open)

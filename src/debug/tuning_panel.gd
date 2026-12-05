@@ -42,6 +42,7 @@ func _ready() -> void:
 		push_error("TuningPanel: parent must be a SUCC.")
 		set_process(false)
 		set_process_unhandled_input(false)
+		set_process_input(false)
 		return
 	_defaults = (
 		ResourceLoader.load(defaults_path, "", ResourceLoader.CACHE_MODE_IGNORE) as SUCCConfig
@@ -50,6 +51,7 @@ func _ready() -> void:
 		push_error("TuningPanel: needs a tuning list, a defaults file and a player config.")
 		set_process(false)
 		set_process_unhandled_input(false)
+		set_process_input(false)
 		return
 	_reset_button.pressed.connect(reset_to_defaults)
 	_copy_button.pressed.connect(copy_values)
@@ -70,7 +72,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("toggle_tuning"):
 		set_open(not is_open)
 		get_viewport().set_input_as_handled()
-	elif is_open and event.is_action_pressed("ui_cancel"):
+
+
+## Esc is read before the GUI, so a focused number box cannot swallow it.
+func _input(event: InputEvent) -> void:
+	if is_open and event.is_action_pressed("ui_cancel"):
 		set_open(false)
 		get_viewport().set_input_as_handled()
 
