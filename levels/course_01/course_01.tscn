@@ -1,7 +1,10 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://ha8ho7pxw1q4"]
 
 [ext_resource type="Script" uid="uid://bnhd0uubixb2l" path="res://src/level/course_box.gd" id="cb"]
+[ext_resource type="PackedScene" path="res://src/ui/crosshair.tscn" id="crosshair"]
 [ext_resource type="PackedScene" path="res://src/targets/dummy.tscn" id="dummy"]
+[ext_resource type="Script" uid="uid://day3djgkkg36x" path="res://src/run/course_gate.gd" id="gate"]
+[ext_resource type="Script" uid="uid://j1e31h8c0r30" path="res://src/ui/run_kills_label.gd" id="kills"]
 [ext_resource type="Material" path="res://levels/movement_course/materials/accent.tres" id="m_accent"]
 [ext_resource type="Material" path="res://levels/movement_course/materials/bhop.tres" id="m_bhop"]
 [ext_resource type="Material" path="res://levels/movement_course/materials/floor.tres" id="m_floor"]
@@ -10,16 +13,13 @@
 [ext_resource type="Material" path="res://levels/movement_course/materials/steps.tres" id="m_steps"]
 [ext_resource type="Material" path="res://levels/movement_course/materials/surf.tres" id="m_surf"]
 [ext_resource type="PackedScene" path="res://src/player/player.tscn" id="player"]
-[ext_resource type="Theme" path="res://assets/ui/hud_theme.tres" id="theme"]
-[ext_resource type="Script" uid="uid://day3djgkkg36x" path="res://src/run/course_gate.gd" id="gate"]
-[ext_resource type="Script" uid="uid://81aypycsao2f" path="res://src/run/course_run.gd" id="run"]
-[ext_resource type="Script" uid="uid://b03lgqp72018m" path="res://src/ui/run_timer_label.gd" id="timer"]
-[ext_resource type="Script" uid="uid://cp38v70x7wb4b" path="res://src/run/run_targets.gd" id="run_targets"]
-[ext_resource type="Resource" path="res://src/targets/run_dummy_config.tres" id="run_dummy_cfg"]
-[ext_resource type="Script" uid="uid://j1e31h8c0r30" path="res://src/ui/run_kills_label.gd" id="kills"]
-[ext_resource type="Script" path="res://src/run/run_results.gd" id="results"]
+[ext_resource type="Script" uid="uid://cvr2f3osw1d73" path="res://src/run/run_results.gd" id="results"]
 [ext_resource type="PackedScene" path="res://src/ui/run_results_panel.tscn" id="results_panel"]
-[ext_resource type="PackedScene" path="res://src/ui/crosshair.tscn" id="crosshair"]
+[ext_resource type="Script" uid="uid://81aypycsao2f" path="res://src/run/course_run.gd" id="run"]
+[ext_resource type="Resource" path="res://src/targets/run_dummy_config.tres" id="run_dummy_cfg"]
+[ext_resource type="Script" uid="uid://cp38v70x7wb4b" path="res://src/run/run_targets.gd" id="run_targets"]
+[ext_resource type="Theme" path="res://assets/ui/hud_theme.tres" id="theme"]
+[ext_resource type="Script" uid="uid://b03lgqp72018m" path="res://src/ui/run_timer_label.gd" id="timer"]
 
 [sub_resource type="ProceduralSkyMaterial" id="Sky_Mat"]
 sky_top_color = Color(0.13, 0.18, 0.28, 1)
@@ -36,265 +36,265 @@ sky = SubResource("Sky_1")
 ambient_light_energy = 0.5
 tonemap_mode = 2
 
-[node name="Course01" type="Node3D"]
+[node name="Course01" type="Node3D" unique_id=1789645738]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1131381704]
 environment = SubResource("Env_1")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1001553837]
 transform = Transform3D(0.86602503, -0.4330126, 0.25, 0, 0.49999982, 0.86602557, -0.4999998, -0.74999976, 0.43301272, 0, 20, 0)
 shadow_enabled = true
 
-[node name="Player" parent="." instance=ExtResource("player")]
+[node name="Player" parent="." unique_id=535099467 instance=ExtResource("player")]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 8)
 
-[node name="Geometry" type="Node3D" parent="."]
+[node name="Geometry" type="Node3D" parent="." unique_id=489581911]
 
-[node name="Hall" type="Node3D" parent="Geometry"]
+[node name="Hall" type="Node3D" parent="Geometry" unique_id=1074381038]
 
-[node name="Yard" type="Node3D" parent="Geometry"]
-
-[node name="Surf" type="Node3D" parent="Geometry"]
-
-[node name="Pillars" type="Node3D" parent="Geometry"]
-
-[node name="Floor" type="StaticBody3D" parent="Geometry/Hall"]
+[node name="Floor" type="StaticBody3D" parent="Geometry/Hall" unique_id=868364617]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -30)
 script = ExtResource("cb")
 size = Vector3(10, 1, 84)
 material = ExtResource("m_floor")
 
-[node name="SpawnPad" type="StaticBody3D" parent="Geometry/Hall"]
+[node name="SpawnPad" type="StaticBody3D" parent="Geometry/Hall" unique_id=1184218275]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, 8)
 script = ExtResource("cb")
 size = Vector3(6, 1.1, 4)
 material = ExtResource("m_accent")
 
-[node name="WallWest" type="StaticBody3D" parent="Geometry/Hall"]
+[node name="WallWest" type="StaticBody3D" parent="Geometry/Hall" unique_id=242105638]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 1.5, -30.5)
 script = ExtResource("cb")
 size = Vector3(1, 5, 85)
 material = ExtResource("m_lane")
 
-[node name="WallEast" type="StaticBody3D" parent="Geometry/Hall"]
+[node name="WallEast" type="StaticBody3D" parent="Geometry/Hall" unique_id=953626399]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 1.5, -33)
 script = ExtResource("cb")
 size = Vector3(1, 5, 58)
 material = ExtResource("m_lane")
 
-[node name="WallNorth" type="StaticBody3D" parent="Geometry/Hall"]
+[node name="WallNorth" type="StaticBody3D" parent="Geometry/Hall" unique_id=1650727602]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 1.5, -72.5)
 script = ExtResource("cb")
 size = Vector3(66, 5, 1)
 material = ExtResource("m_lane")
 
-[node name="WallInner" type="StaticBody3D" parent="Geometry/Hall"]
+[node name="WallInner" type="StaticBody3D" parent="Geometry/Hall" unique_id=940405955]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 1.5, -61.5)
 script = ExtResource("cb")
 size = Vector3(44, 5, 1)
 material = ExtResource("m_lane")
 
-[node name="WallEnd" type="StaticBody3D" parent="Geometry/Hall"]
+[node name="WallEnd" type="StaticBody3D" parent="Geometry/Hall" unique_id=2074658543]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60.5, 1.5, -67)
 script = ExtResource("cb")
 size = Vector3(1, 5, 10)
 material = ExtResource("m_lane")
 
-[node name="WallSouth" type="StaticBody3D" parent="Geometry/Hall"]
+[node name="WallSouth" type="StaticBody3D" parent="Geometry/Hall" unique_id=1747256712]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.5, 12.5)
 script = ExtResource("cb")
 size = Vector3(18, 5, 1)
 material = ExtResource("m_lane")
 
-[node name="Hurdle1" type="StaticBody3D" parent="Geometry/Hall"]
+[node name="Hurdle1" type="StaticBody3D" parent="Geometry/Hall" unique_id=2034678940]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -15)
 script = ExtResource("cb")
 size = Vector3(10, 0.6, 0.5)
 material = ExtResource("m_bhop")
 
-[node name="Hurdle2" type="StaticBody3D" parent="Geometry/Hall"]
+[node name="Hurdle2" type="StaticBody3D" parent="Geometry/Hall" unique_id=38829062]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -30)
 script = ExtResource("cb")
 size = Vector3(10, 0.6, 0.5)
 material = ExtResource("m_bhop")
 
-[node name="Hurdle3" type="StaticBody3D" parent="Geometry/Hall"]
+[node name="Hurdle3" type="StaticBody3D" parent="Geometry/Hall" unique_id=1072401880]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -45)
 script = ExtResource("cb")
 size = Vector3(10, 0.6, 0.5)
 material = ExtResource("m_bhop")
 
-[node name="Hurdle4" type="StaticBody3D" parent="Geometry/Hall"]
+[node name="Hurdle4" type="StaticBody3D" parent="Geometry/Hall" unique_id=1255852751]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0.3, -67)
 script = ExtResource("cb")
 size = Vector3(0.5, 0.6, 10)
 material = ExtResource("m_bhop")
 
-[node name="Hurdle5" type="StaticBody3D" parent="Geometry/Hall"]
+[node name="Hurdle5" type="StaticBody3D" parent="Geometry/Hall" unique_id=1455847962]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 0.3, -67)
 script = ExtResource("cb")
 size = Vector3(0.5, 0.6, 10)
 material = ExtResource("m_bhop")
 
-[node name="LegTwoFloor" type="StaticBody3D" parent="Geometry/Hall"]
+[node name="LegTwoFloor" type="StaticBody3D" parent="Geometry/Hall" unique_id=2128533330]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.5, -0.5, -67)
 script = ExtResource("cb")
 size = Vector3(55, 1, 10)
 material = ExtResource("m_floor")
 
-[node name="P2" type="StaticBody3D" parent="Geometry/Yard"]
+[node name="Yard" type="Node3D" parent="Geometry" unique_id=879312716]
+
+[node name="P2" type="StaticBody3D" parent="Geometry/Yard" unique_id=143653056]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55, -0.5, -52)
 script = ExtResource("cb")
 size = Vector3(10, 1, 10)
 material = ExtResource("m_ledges")
 
-[node name="P3" type="StaticBody3D" parent="Geometry/Yard"]
+[node name="P3" type="StaticBody3D" parent="Geometry/Yard" unique_id=921421006]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55, -0.5, -35.5)
 script = ExtResource("cb")
 size = Vector3(10, 1, 10)
 material = ExtResource("m_ledges")
 
-[node name="P4" type="StaticBody3D" parent="Geometry/Yard"]
+[node name="P4" type="StaticBody3D" parent="Geometry/Yard" unique_id=1157829203]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55, -0.5, -17.5)
 script = ExtResource("cb")
 size = Vector3(10, 1, 10)
 material = ExtResource("m_ledges")
 
-[node name="L1" type="StaticBody3D" parent="Geometry/Yard"]
+[node name="L1" type="StaticBody3D" parent="Geometry/Yard" unique_id=1082946544]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55, 0.1, -10.5)
 script = ExtResource("cb")
 size = Vector3(10, 2.2, 4)
 material = ExtResource("m_steps")
 
-[node name="L2" type="StaticBody3D" parent="Geometry/Yard"]
+[node name="L2" type="StaticBody3D" parent="Geometry/Yard" unique_id=1057822777]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55, 0.7, -6.5)
 script = ExtResource("cb")
 size = Vector3(10, 3.4, 4)
 material = ExtResource("m_steps")
 
-[node name="L3" type="StaticBody3D" parent="Geometry/Yard"]
+[node name="L3" type="StaticBody3D" parent="Geometry/Yard" unique_id=1733775114]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55, 1.3, -2.5)
 script = ExtResource("cb")
 size = Vector3(10, 4.6, 4)
 material = ExtResource("m_steps")
 
-[node name="TopPlatform" type="StaticBody3D" parent="Geometry/Yard"]
+[node name="TopPlatform" type="StaticBody3D" parent="Geometry/Yard" unique_id=1248491950]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55, 1.9, 4.5)
 script = ExtResource("cb")
 size = Vector3(10, 5.8, 10)
 material = ExtResource("m_steps")
 
-[node name="EntryMark" type="StaticBody3D" parent="Geometry/Yard"]
+[node name="EntryMark" type="StaticBody3D" parent="Geometry/Yard" unique_id=17541838]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.5, 4.81, 6.5)
 script = ExtResource("cb")
 size = Vector3(3, 0.02, 3)
 material = ExtResource("m_accent")
 
-[node name="SurfRamp" type="StaticBody3D" parent="Geometry/Surf"]
+[node name="Surf" type="Node3D" parent="Geometry" unique_id=1657366347]
+
+[node name="SurfRamp" type="StaticBody3D" parent="Geometry/Surf" unique_id=64374567]
 transform = Transform3D(1, 0, 0, 0, 0.6, 0.8, 0, -0.8, 0.6, 31, 1.02, 5.99)
 script = ExtResource("cb")
 size = Vector3(38, 0.6, 7.5)
 material = ExtResource("m_surf")
 
-[node name="LandingPad" type="StaticBody3D" parent="Geometry/Surf"]
+[node name="LandingPad" type="StaticBody3D" parent="Geometry/Surf" unique_id=519611831]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, -0.5, 7)
 script = ExtResource("cb")
 size = Vector3(7, 1, 10)
 material = ExtResource("m_floor")
 
-[node name="Pillar05" type="StaticBody3D" parent="Geometry/Pillars"]
+[node name="Pillars" type="Node3D" parent="Geometry" unique_id=23405857]
+
+[node name="Pillar05" type="StaticBody3D" parent="Geometry/Pillars" unique_id=858531832]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66, -0.5, -52)
 script = ExtResource("cb")
 size = Vector3(2, 1, 2)
 material = ExtResource("m_accent")
 
-[node name="Pillar06" type="StaticBody3D" parent="Geometry/Pillars"]
+[node name="Pillar06" type="StaticBody3D" parent="Geometry/Pillars" unique_id=135564271]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66, 0.5, -35.5)
 script = ExtResource("cb")
 size = Vector3(2, 1, 2)
 material = ExtResource("m_accent")
 
-[node name="Pillar07" type="StaticBody3D" parent="Geometry/Pillars"]
+[node name="Pillar07" type="StaticBody3D" parent="Geometry/Pillars" unique_id=1172448099]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66, 1.5, -17.5)
 script = ExtResource("cb")
 size = Vector3(2, 1, 2)
 material = ExtResource("m_accent")
 
-[node name="Pillar08" type="StaticBody3D" parent="Geometry/Pillars"]
+[node name="Pillar08" type="StaticBody3D" parent="Geometry/Pillars" unique_id=946720140]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, 1.5, -4)
 script = ExtResource("cb")
 size = Vector3(2, 1, 2)
 material = ExtResource("m_accent")
 
-[node name="Pillar09" type="StaticBody3D" parent="Geometry/Pillars"]
+[node name="Pillar09" type="StaticBody3D" parent="Geometry/Pillars" unique_id=593783400]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0.5, -4)
 script = ExtResource("cb")
 size = Vector3(2, 1, 2)
 material = ExtResource("m_accent")
 
-[node name="Pillar10" type="StaticBody3D" parent="Geometry/Pillars"]
+[node name="Pillar10" type="StaticBody3D" parent="Geometry/Pillars" unique_id=577561234]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, -0.5, -2)
 script = ExtResource("cb")
 size = Vector3(2, 1, 2)
 material = ExtResource("m_accent")
 
-[node name="Gates" type="Node3D" parent="."]
+[node name="Gates" type="Node3D" parent="." unique_id=1665155433]
 
-[node name="StartGate" type="Node3D" parent="Gates"]
+[node name="StartGate" type="Node3D" parent="Gates" unique_id=2025276895]
 script = ExtResource("gate")
 size = Vector2(10, 6)
 
-[node name="FinishGate" type="Node3D" parent="Gates"]
+[node name="FinishGate" type="Node3D" parent="Gates" unique_id=94082847]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 7, 0, 7)
 script = ExtResource("gate")
 kind = 1
 size = Vector2(10, 8)
 
-[node name="RunTargets" type="Node3D" parent="."]
+[node name="RunTargets" type="Node3D" parent="." unique_id=867780780]
 script = ExtResource("run_targets")
 
-[node name="T01" parent="RunTargets" instance=ExtResource("dummy")]
+[node name="T01" parent="RunTargets" unique_id=425106769 instance=ExtResource("dummy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 4, -22)
 config = ExtResource("run_dummy_cfg")
 
-[node name="T02" parent="RunTargets" instance=ExtResource("dummy")]
+[node name="T02" parent="RunTargets" unique_id=1041658599 instance=ExtResource("dummy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 4, -37)
 config = ExtResource("run_dummy_cfg")
 
-[node name="T03" parent="RunTargets" instance=ExtResource("dummy")]
+[node name="T03" parent="RunTargets" unique_id=1978465617 instance=ExtResource("dummy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 4, -52)
 config = ExtResource("run_dummy_cfg")
 
-[node name="T04" parent="RunTargets" instance=ExtResource("dummy")]
+[node name="T04" parent="RunTargets" unique_id=1990250037 instance=ExtResource("dummy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 4, -72.5)
 config = ExtResource("run_dummy_cfg")
 
-[node name="T05" parent="RunTargets" instance=ExtResource("dummy")]
+[node name="T05" parent="RunTargets" unique_id=652025832 instance=ExtResource("dummy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66, 0, -52)
 config = ExtResource("run_dummy_cfg")
 
-[node name="T06" parent="RunTargets" instance=ExtResource("dummy")]
+[node name="T06" parent="RunTargets" unique_id=1571084552 instance=ExtResource("dummy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66, 1, -35.5)
 config = ExtResource("run_dummy_cfg")
 
-[node name="T07" parent="RunTargets" instance=ExtResource("dummy")]
+[node name="T07" parent="RunTargets" unique_id=1585558346 instance=ExtResource("dummy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66, 2, -17.5)
 config = ExtResource("run_dummy_cfg")
 
-[node name="T08" parent="RunTargets" instance=ExtResource("dummy")]
+[node name="T08" parent="RunTargets" unique_id=1912258345 instance=ExtResource("dummy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, 2, -4)
 config = ExtResource("run_dummy_cfg")
 
-[node name="T09" parent="RunTargets" instance=ExtResource("dummy")]
+[node name="T09" parent="RunTargets" unique_id=174167338 instance=ExtResource("dummy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 1, -4)
 config = ExtResource("run_dummy_cfg")
 
-[node name="T10" parent="RunTargets" instance=ExtResource("dummy")]
+[node name="T10" parent="RunTargets" unique_id=1728139411 instance=ExtResource("dummy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, -2)
 config = ExtResource("run_dummy_cfg")
 
-[node name="CourseRun" type="Node" parent="." node_paths=PackedStringArray("start_gate", "finish_gate", "tracked", "respawn", "targets")]
+[node name="CourseRun" type="Node" parent="." unique_id=456397023 node_paths=PackedStringArray("start_gate", "finish_gate", "tracked", "respawn", "targets")]
 script = ExtResource("run")
 start_gate = NodePath("../Gates/StartGate")
 finish_gate = NodePath("../Gates/FinishGate")
@@ -302,13 +302,13 @@ tracked = NodePath("../Player/Collision")
 respawn = NodePath("../Player/Respawn")
 targets = NodePath("../RunTargets")
 
-[node name="RunResults" type="Node" parent="." node_paths=PackedStringArray("run")]
+[node name="RunResults" type="Node" parent="." unique_id=1907502305 node_paths=PackedStringArray("run")]
 script = ExtResource("results")
 run = NodePath("../CourseRun")
 
-[node name="UI" type="CanvasLayer" parent="."]
+[node name="UI" type="CanvasLayer" parent="." unique_id=1929560043]
 
-[node name="HUD" type="Control" parent="UI"]
+[node name="HUD" type="Control" parent="UI" unique_id=1607518762]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -318,9 +318,10 @@ grow_vertical = 2
 mouse_filter = 2
 theme = ExtResource("theme")
 
-[node name="Crosshair" parent="UI/HUD" instance=ExtResource("crosshair")]
+[node name="Crosshair" parent="UI/HUD" unique_id=1836663070 instance=ExtResource("crosshair")]
+layout_mode = 1
 
-[node name="RunTimer" type="Label" parent="UI/HUD" node_paths=PackedStringArray("run")]
+[node name="RunTimer" type="Label" parent="UI/HUD" unique_id=721610620 node_paths=PackedStringArray("run")]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
@@ -332,13 +333,12 @@ offset_top = 80.0
 offset_right = 200.0
 offset_bottom = 80.0
 grow_horizontal = 2
-mouse_filter = 2
 text = "0:00.00"
 horizontal_alignment = 1
 script = ExtResource("timer")
 run = NodePath("../../../CourseRun")
 
-[node name="RunKills" type="Label" parent="UI/HUD" node_paths=PackedStringArray("run")]
+[node name="RunKills" type="Label" parent="UI/HUD" unique_id=1016559354 node_paths=PackedStringArray("run")]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
@@ -350,12 +350,9 @@ offset_top = 115.0
 offset_right = 200.0
 offset_bottom = 115.0
 grow_horizontal = 2
-mouse_filter = 2
 horizontal_alignment = 1
 script = ExtResource("kills")
 run = NodePath("../../../CourseRun")
 
-[node name="ResultsPanel" parent="UI/HUD" node_paths=PackedStringArray("results") instance=ExtResource("results_panel")]
-layout_mode = 1
+[node name="ResultsPanel" parent="UI/HUD" unique_id=1882431330 node_paths=PackedStringArray("results") instance=ExtResource("results_panel")]
 results = NodePath("../../../RunResults")
-
