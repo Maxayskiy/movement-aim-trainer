@@ -68,7 +68,7 @@ Tests that change a config work on a `duplicate()` of it, never on the cached `p
   - Setting the Max speed row to 600 makes `config.max_speed` 600 ÷ 39.37 on the same frame (behaviours 7, 8).
   - Reset restores every value to the file value (behaviours 9, 10).
   - After edits, `player_config.tres` loaded with `CACHE_MODE_IGNORE` still has its original values, and an edited value is still set after the player respawns (behaviour 12).
-- **Movement check (scene):** set Max speed to 600 through the panel, hold forward on flat ground until speed settles, and check horizontal speed ≈ 600 u/s (±5). Then set Gravity to 400 through the panel, jump, and check that the apex is higher than with 800. This proves the panel drives real movement live.
+- **Movement check (scene):** set Max speed to 600 through the panel, hold forward on flat ground until speed settles, and check horizontal speed ≈ 600 u/s (±5). Then set Gravity to 400 through the panel, jump on flat ground, and check that the airtime (ticks from takeoff to landing) is about √2 times the airtime at 800 (ratio 1.41 ± 0.05). The apex can't be the check: SUCC sets the jump impulse to sqrt(2·g·h) (`succ.gd:480`), so the apex height is always `jump_height` whatever the gravity, and airtime is 2·sqrt(2h/g). This proves the panel drives real movement live.
 - **Screenshot:** `workflow/tools/screenshot.ps1 -Scene res://tests/debug/tuning_panel_proof.tscn`: the panel open with all 13 rows, units and defaults visible, next to the debug overlay.
 
 ## Out of scope
