@@ -64,11 +64,8 @@ func _process(_delta: float) -> void:
 		_drop_oldest()
 
 
-## Frees the oldest marker. Does nothing when there is none, so a cap loop with
-## max_markers <= 0 still ends.
+## Frees the oldest marker. Callers make sure the list isn't empty.
 func _drop_oldest() -> void:
-	if _markers.is_empty():
-		return
 	_markers[0].node.queue_free()
 	_markers.remove_at(0)
 

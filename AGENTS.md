@@ -14,7 +14,7 @@ First-person movement course game (timed courses with targets, like Titanfall 2'
 ## Rules
 - Godot 4 APIs only. Never Godot 3 (KinematicBody, yield, deg2rad, move_and_slide(velocity)).
 - Use static types everywhere.
-- One movement tech per file in src/player/techs/. Keep player.gd small.
+- One movement tech per file in src/player/techs/. Keep player.gd small once it exists (the first tech adds it).
 - Every gameplay value that affects feel must be an @export or a settings value, never a hard-coded number.
 - Work only on what the issue's plan (`workflow/plans/NNN-slug.md`) lists. List anything else as a follow-up.
 - Never edit files in addons/ (third-party code). To change one, copy it into src/ or levels/ first.
@@ -26,10 +26,11 @@ First-person movement course game (timed courses with targets, like Titanfall 2'
 - Pure logic: logic that needs no scene goes in a `RefCounted` class that takes the tick or time from its caller (like `FireTimer`, `TargetHealth`), so its tests need no scene.
 - Live config: read the config Resource every tick or frame so edits apply live. Where a clamp would warn or a setter would reset state, apply the value only when it changed (a `_last_*` cache). HUD Controls apply their layout sliders (`top_offset`, `font_size`) the same way.
 - Config default: `if config == null: config = XConfig.new()` at the top of `_ready`.
+- Debug overlay link: a node in another scene than the DebugOverlay finds it through a `DebugOverlayLink`, and shows debug visuals only while `panel_visible()` is true.
 
 ## Layout
 - The game: project.godot, src/ code, levels/ scenes, tests/ tests, assets/, addons/ (third-party, read-only).
-- Everything else is in workflow/, which Godot ignores: docs/ (design, roadmap, quality log), plans/, reviews/, state/, research/, tools/ (check and hook scripts), REVIEW.md.
+- Everything else is in workflow/, which Godot ignores: docs/ (design, roadmap, quality log), plans/, reviews/, state/, research/, tools/ (check, hook, review and screenshot scripts), REVIEW.md.
 - workflow/state/ holds working notes for the /assets and /teach skills. They are not specs: workflow/docs/design.md and the issue's plan win.
 
 ## Naming
@@ -37,7 +38,7 @@ Every feature or bug starts as a GitHub issue. Its number, padded to 3 digits (`
 - Plan: `workflow/plans/NNN-slug.md` (`workflow/plans/012-bhop.md`). Its second line is `Issue: #N`.
 - Branch: `feat/NNN-slug` for features, `fix/NNN-slug` for bugs. Throwaway experiments: `spike/slug`.
 - Review reports: `workflow/reviews/NNN-slug-r<round>.md` (`workflow/reviews/012-bhop-r1.md`).
-- Commits: Conventional Commits, `type(scope): summary (#N)`, e.g. `feat(movement): add bhop speed cap (#12)`. Types: feat, fix, test, docs, refactor, chore. Scopes: movement, aim, ui, debug, tools, docs, plans, quality (quality-log commits). Work with no issue (setup, chores) leaves out `(#N)`.
+- Commits: Conventional Commits, `type(scope): summary (#N)`, e.g. `feat(movement): add bhop speed cap (#12)`. Types: feat, fix, test, docs, refactor, chore. Scopes: movement, aim, ui, debug, run, tools, docs, plans, quality (quality-log commits). Work with no issue (setup, chores) leaves out `(#N)`.
 - Merge to main: the merge commit message ends with `Closes #N`, so GitHub closes the issue on push.
 
 ## Review

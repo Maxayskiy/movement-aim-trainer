@@ -30,6 +30,8 @@ var _last_max_health: float = NAN
 ## against it would never match and would rewrite it every tick.
 var _last_width: float = NAN
 var _last_height: float = NAN
+## NAN start: the first sync writes the colour.
+var _last_color: Color = Color(NAN, NAN, NAN, NAN)
 
 @onready var _collision: CollisionShape3D = $Collision
 @onready var _mesh_instance: MeshInstance3D = $Mesh
@@ -93,12 +95,12 @@ func despawn() -> void:
 
 
 func _sync_config() -> void:
-	var radius: float = config.width / 2.0
-	var height: float = maxf(config.height, config.width)
-	var centre: Vector3 = Vector3(0.0, height / 2.0, 0.0)
 	if config.width != _last_width or config.height != _last_height:
 		_last_width = config.width
 		_last_height = config.height
+		var radius: float = config.width / 2.0
+		var height: float = maxf(config.height, config.width)
+		var centre: Vector3 = Vector3(0.0, height / 2.0, 0.0)
 		# Set height first when growing so height never drops under 2 x radius.
 		_shape.height = maxf(height, _shape.height)
 		_shape.radius = radius
@@ -106,10 +108,12 @@ func _sync_config() -> void:
 		_mesh.height = maxf(height, _mesh.height)
 		_mesh.radius = radius
 		_mesh.height = height
+		_collision.position = centre
+		_mesh_instance.position = centre
 		resized.emit(height)
-	_collision.position = centre
-	_mesh_instance.position = centre
-	_material.albedo_color = config.color
+	if config.color != _last_color:
+		_last_color = config.color
+		_material.albedo_color = config.color
 	# Only on change: a clamped value would otherwise warn every tick.
 	if config.max_health != _last_max_health:
 		_last_max_health = config.max_health

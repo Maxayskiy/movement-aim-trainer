@@ -4,8 +4,7 @@ extends RefCounted
 
 
 static func format(ticks: int, tick_rate: int) -> String:
-	@warning_ignore("integer_division")
-	var centis: int = ticks * 100 / tick_rate
+	var centis: int = _centis(ticks, tick_rate)
 	@warning_ignore("integer_division")
 	var minutes: int = centis / 6000
 	@warning_ignore("integer_division")
@@ -15,16 +14,22 @@ static func format(ticks: int, tick_rate: int) -> String:
 
 ## Penalty text: +s.mm, truncated, no minutes.
 static func format_penalty(ticks: int, tick_rate: int) -> String:
-	@warning_ignore("integer_division")
-	var centis: int = ticks * 100 / tick_rate
-	@warning_ignore("integer_division")
-	return "+%d.%02d" % [centis / 100, centis % 100]
+	return "+" + _seconds_text(_centis(ticks, tick_rate))
 
 
 ## Difference text: -s.mm or +s.mm, truncated. Zero is +0.00.
 static func format_delta(ticks: int, tick_rate: int) -> String:
 	var sign_text: String = "-" if ticks < 0 else "+"
+	return sign_text + _seconds_text(_centis(absi(ticks), tick_rate))
+
+
+## Whole hundredths of a second in `ticks`, truncated.
+static func _centis(ticks: int, tick_rate: int) -> int:
 	@warning_ignore("integer_division")
-	var centis: int = absi(ticks) * 100 / tick_rate
+	return ticks * 100 / tick_rate
+
+
+## "s.mm" of a hundredths count.
+static func _seconds_text(centis: int) -> String:
 	@warning_ignore("integer_division")
-	return "%s%d.%02d" % [sign_text, centis / 100, centis % 100]
+	return "%d.%02d" % [centis / 100, centis % 100]
