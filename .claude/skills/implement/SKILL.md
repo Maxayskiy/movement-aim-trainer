@@ -43,8 +43,8 @@ It starts by itself after a review.ps1 run. "fix round R" is only for a report w
 3. **Nothing to fix** (no findings, or none left after the filter and my OK): commit the report as `docs(scope): add review rR report (#N)` and stop at "ready to merge", even if the report says to run another round.
 4. **Fix** otherwise: fix each kept finding, test first where it is a bug, running check.ps1 after each fix. Commit the fixes together with the report: `fix(scope): address review rR (#N)`.
 5. **Disputed.** If you think a kept finding is wrong, or fixing it needs a plan change, stop and ask me before the next round. Test changes still need my approval.
-6. **Next round.** In rounds 1 and 2, after the commit, run round R+1 by yourself (Review steps 2 and 3). Each round waits for my OK again.
-7. **Round 3** is fixed the same way. Then stop and list what is still open for me. There is no round 4.
+6. **Next round.** After the commit, run round R+1 by yourself (Review steps 2 and 3), unless R is the last round `workflow/REVIEW.md` allows. Each round waits for my OK again.
+7. **Last round** is fixed the same way. Then stop and list what is still open for me.
 
 ## Merge
 

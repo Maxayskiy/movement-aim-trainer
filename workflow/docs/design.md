@@ -39,10 +39,10 @@ This replaces SUCC's rule that the angle alone decides what is surfable. Open: c
 - Build order: one arm, then the tension limit and line-of-sight break, then the second arm, then the gun throw. Each step must be playable on its own.
 
 ## Core: courses
-- **Start gate:** an invisible gate (shown with the F3 debug overlay). Crossing it starts a run: the timer starts and the course's targets spawn. Crossing it again restarts the run. Special cases (crossing it backwards, and so on) are settled in the feature plan.
+- **Start gate:** an invisible gate (shown with the F3 debug overlay). Crossing it starts a run: the timer starts and the course's targets spawn. Crossing it again restarts the run.
 - **Finish line:** crossing it ends the run, stops the timer and despawns the targets. You may finish with targets left.
 - **Penalty:** each target not killed adds time, 2 s by default (a slider). A target hit but not killed counts as not killed.
-- **During a run** a killed target stays dead. Restarting (R), falling off or re-crossing the start gate resets the run and its targets.
+- **During a run** a killed target stays dead. Restarting (R) or falling off resets the run and its targets.
 - **Targets:** stationary or moving.
 - **Results:** raw time + penalty = final time, plus the best time this session. Saving best times to disk comes with save/load.
 - **HUD:** running timer and targets left. The penalty is added at the finish.
@@ -71,7 +71,7 @@ Beyond movement sliders, players can change:
 Build only what the current feature needs; these say what it must not rule out.
 
 **Player and techs**
-1. SUCC stays the base. One player script (`player.gd`, extends SUCC) owns the order things happen in each tick. Each tech is its own file in `src/player/techs/`.
+1. SUCC stays the base. One player script (`player.gd`, extends SUCC) will own the order things happen in each tick. Each tech is its own file in `src/player/techs/`.
 2. Any tech can be added, removed or switched off, also during play (items may grant them, even a second kind of dash). The rest keeps working.
 3. Techs don't reach into each other. Which tech controls movement, and which can run alongside it (grapple while surfing), is decided in one place.
 4. Contacts are handled in one place. Every tech can get the velocity from before the impact and the surface normal. Surface kind (hard or surfable), floor, surf ramp, wall and bounce are decided there, and a tech can change the answer for a while (the down dash window).
@@ -103,4 +103,4 @@ If an idea can't fit these rules, say so and change this list on purpose; don't 
 - Eventually: a **Steam release**.
 
 ## Quality bar
-One finished piece first: a movement test course that feels right before anything else is built.
+A movement test course that feels right is the first finished piece. The roadmap's phase 1 gate checks it.
