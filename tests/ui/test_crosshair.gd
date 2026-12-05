@@ -92,14 +92,9 @@ func test_courses_use_png_crosshair_under_other_layers() -> void:
 		assert_false(node is Label, "%s no Label" % path)
 		assert_not_null((node as Crosshair).texture, "%s texture" % path)
 		var hud_layer: CanvasLayer = course.get_node("UI") as CanvasLayer
-		var feedback_scene: PackedScene = load("res://src/ui/hit_feedback.tscn") as PackedScene
-		var feedback: CanvasLayer = feedback_scene.instantiate() as CanvasLayer
-		autofree(feedback)
+		var feedback: CanvasLayer = course.get_node("Player/HitFeedback") as CanvasLayer
+		var overlay: CanvasLayer = course.get_node("Player/DebugOverlay") as CanvasLayer
 		assert_gt(feedback.layer, hud_layer.layer, "%s hit feedback above HUD" % path)
-		var overlay: CanvasLayer = (
-			(load("res://src/debug/debug_overlay.tscn") as PackedScene).instantiate() as CanvasLayer
-		)
-		autofree(overlay)
 		assert_gt(overlay.layer, feedback.layer, "%s overlay above feedback" % path)
 
 
