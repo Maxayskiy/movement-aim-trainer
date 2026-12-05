@@ -6,7 +6,7 @@ extends Node3D
 ## The rectangle lies in the local XY plane, size.x wide and size.y high, with its
 ## bottom edge centred on the origin. Forward is local -Z. Keep the scale at 1.
 ## Debug view: always in the editor; in the game only while the F3 panel is open.
-## Finds the DebugOverlay through its group, and again if the overlay comes or goes.
+## Finds the DebugOverlay through a DebugOverlayLink.
 
 enum Kind { START, FINISH }
 
@@ -36,7 +36,7 @@ var visual_visible: bool:
 var _visual: Node3D
 var _quad: MeshInstance3D
 var _arrow: MeshInstance3D
-var _overlay: DebugOverlay
+var _overlay_link: DebugOverlayLink = DebugOverlayLink.new(self)
 
 
 func _ready() -> void:
@@ -56,11 +56,7 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		set_process(false)
 		return
-	_find_overlay()
-	if _overlay == null:
-		_listen_for_overlay()
-		# An overlay in the same scene may not be in its group yet.
-		_find_overlay.call_deferred()
+	_overlay_link.start()
 	_update_visibility()
 
 
@@ -74,7 +70,7 @@ func to_gate_local(global_point: Vector3) -> Vector3:
 
 
 func _update_visibility() -> void:
-	_visual.visible = _overlay != null and _overlay.panel_visible
+	_visual.visible = _overlay_link.panel_visible()
 
 
 func _apply() -> void:
@@ -95,36 +91,3 @@ func _material(alpha: float) -> StandardMaterial3D:
 	material.cull_mode = BaseMaterial3D.CULL_DISABLED
 	material.albedo_color = Color(START_COLOR, alpha)
 	return material
-
-
-func _find_overlay() -> void:
-	if _overlay != null:
-		return
-	var found: DebugOverlay = get_tree().get_first_node_in_group(DebugOverlay.GROUP) as DebugOverlay
-	if found != null:
-		_take_overlay(found)
-
-
-func _listen_for_overlay() -> void:
-	# Freeing a whole scene can take this gate out of the tree before the overlay.
-	if not is_inside_tree():
-		return
-	if not get_tree().node_added.is_connected(_on_node_added):
-		get_tree().node_added.connect(_on_node_added)
-
-
-func _take_overlay(overlay: DebugOverlay) -> void:
-	_overlay = overlay
-	overlay.tree_exiting.connect(_on_overlay_exiting, CONNECT_ONE_SHOT)
-	if get_tree().node_added.is_connected(_on_node_added):
-		get_tree().node_added.disconnect(_on_node_added)
-
-
-func _on_node_added(node: Node) -> void:
-	if node is DebugOverlay:
-		_take_overlay(node as DebugOverlay)
-
-
-func _on_overlay_exiting() -> void:
-	_overlay = null
-	_listen_for_overlay()
