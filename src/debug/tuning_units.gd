@@ -5,7 +5,7 @@ extends RefCounted
 
 const COPY_COMMENT_GAP: String = "  # "
 const WHOLE_TOL: float = 0.005
-const FRACTION_DIGITS: int = 4
+const FRACTION_DIGITS: int = 6
 
 
 ## Stored value (m) to what the panel shows.

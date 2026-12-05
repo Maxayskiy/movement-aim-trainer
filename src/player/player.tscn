@@ -12,6 +12,8 @@
 [ext_resource type="PackedScene" path="res://src/ui/hit_feedback.tscn" id="10_feedback"]
 [ext_resource type="Script" path="res://src/player/aim_setup.gd" id="11_aim"]
 [ext_resource type="Resource" path="res://src/player/aim_settings.tres" id="12_aimcfg"]
+[ext_resource type="PackedScene" path="res://src/debug/tuning_panel.tscn" id="13_tuning"]
+[ext_resource type="Resource" path="res://src/debug/movement_tuning.tres" id="14_tuninglist"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1"]
 size = Vector3(0.813, 1.829, 0.813)
@@ -99,3 +101,6 @@ respawn = NodePath("../Respawn")
 
 [node name="HitFeedback" parent="." unique_id=200100006 node_paths=PackedStringArray("player") instance=ExtResource("10_feedback")]
 player = NodePath("..")
+
+[node name="TuningPanel" parent="." unique_id=200100007 instance=ExtResource("13_tuning")]
+tuning = ExtResource("14_tuninglist")
