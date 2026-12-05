@@ -11,7 +11,7 @@ extends Resource
 @export_range(1.0, 10.0, 1.0) var marker_thickness: float = 2.0
 ## Outline width in pixels around each line. 0 = no outline.
 @export_range(0.0, 5.0, 1.0) var marker_outline: float = 1.0
-## Matches the crosshair outline.
+## Dark outline around the X.
 @export var marker_outline_color: Color = Color(0.16, 0.16, 0.18, 1.0)
 ## Seconds from full strength to nothing.
 @export_range(0.05, 1.0, 0.01) var marker_duration: float = 0.25
