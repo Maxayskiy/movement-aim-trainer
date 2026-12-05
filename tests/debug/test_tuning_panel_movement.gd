@@ -61,9 +61,9 @@ func _airtime() -> int:
 	return -1
 
 
-## SUCC derives the jump speed from gravity and jump height, so the apex stays
-## the same when only gravity changes: halving gravity lengthens the airtime.
-func test_halving_gravity_lengthens_the_jump() -> void:
+## Airtime is 2 * sqrt(2h / g), so halving gravity multiplies it by sqrt(2).
+## The apex stays jump_height: SUCC sets the impulse to sqrt(2 * g * h).
+func test_halving_gravity_multiplies_airtime_by_root_two() -> void:
 	await _jump_trace(128)
 	var normal_air: int = _airtime()
 	var normal_apex: float = _apex(_rig.trace)
@@ -71,7 +71,7 @@ func test_halving_gravity_lengthens_the_jump() -> void:
 	assert_true(await _rig.settle(), "settled again")
 	_panel.row_for(&"gravity").slider.value = 400.0
 	await _jump_trace(256)
-	assert_gt(_airtime(), normal_air + 20, "longer airtime with less gravity")
+	assert_almost_eq(float(_airtime()) / normal_air, sqrt(2.0), 0.05, "airtime ratio")
 	assert_almost_eq(_apex(_rig.trace), normal_apex, MovementRig.HEIGHT_TOL_M, "same apex")
 
 
