@@ -3,7 +3,7 @@
 Nothing about movement is final until it has been played. **Under consideration** is not decided and not built. **Room to change** is what the code must keep possible either way.
 
 ## Pitch
-A first-person **movement course game**, like Titanfall 2's Gauntlet: run short timed courses as fast as you can while shooting targets on the way. Fast Source-style movement that players can tune themselves.
+A first-person **movement course game**, like Titanfall 2's Gauntlet: run short timed courses as fast as you can while shooting targets on the way. Fast Source-style movement.
 
 ## Engine
 Godot 4.7.2+, typed GDScript. Offline single-player, no networking. Movement is built on the SUCC addon (github.com/bearlikelion/SUCC, MIT): extend it from `src/`. If extending gets awkward, copy its script into `src/` (keep the MIT notice). No rewrite.
@@ -21,7 +21,7 @@ Source-style movement that keeps momentum. Get techs working first; balance, coo
 - Grenade jumps: pull the pin, it explodes after 3 s, can be cooked, can explode in your hand. **Shooting a grenade detonates it at once**
 - Two-arm grapple (see Grapple)
 
-Every value that affects feel is a setting (slider), not hard-coded: gravity, movement speed, slide friction, grenade blast radius and strength, and so on.
+Every value that affects feel is a named tuning value, not hard-coded: gravity, movement speed, slide friction, grenade blast radius and strength, and so on. Devs change these live in a dev-only tuning panel (debug builds only), and upgrades may change them (see Items). Players get no sliders for them, so run times compare.
 
 ### Surfaces
 Every surface is one of two kinds, set on the level piece and shown by its look:
@@ -52,8 +52,7 @@ This replaces SUCC's rule that the angle alone decides what is surfable. Open: c
 Raw mouse input, hitscan weapons with infinite range and no damage falloff: Rifle1 (4 shots per second default, slider, hold to fire), Rifle2 (10 shots per second default, tap only) and a laser. Rifle damage per shot = DPS ÷ fire rate, so DPS stays the same when the fire rate changes. Sensitivity works like TF2: one sensitivity value × 0.022° per mouse count, so a TF2 or CS sensitivity carries over unchanged. FOV is one value plus its type (horizontal at 4:3 like TF2 and Apex, horizontal at 16:9, or vertical), default 110 horizontal at 4:3.
 
 ## Core: customisation
-Beyond movement sliders, players can change:
-- Targets: size, movement speed, gravity
+Players can change aim settings (see Core: aim) and looks, never gameplay or feel values. Target size, speed and gravity are set per level or by devs, not by players. Players can change:
 - Crosshair: a builder, or import your own
 - Hitsounds and killsounds
 - Wall, floor and ceiling looks: texture, colour, roughness, transparency, emission
@@ -63,9 +62,8 @@ Beyond movement sliders, players can change:
 - **More target types:** shielded, shooting back (you dodge).
 - **Targets that change the course:** killing one opens a door or breaks a wall.
 - **Stage chains:** several courses in a row (like VHOLUME), with items between stages. Likely shows each stage's time and a running total (10 s + 5 s + 5 s = 20 s).
-- **Items,** like Deadlock Street Brawl: pick from a choice after a stage, better choices for a better clear. Items add something new, not only numbers (example: an extra forward dash).
+- **Items,** like Deadlock Street Brawl: pick from a choice after a stage, better choices for a better clear. An item can add something new (an extra forward dash) or change a number (+1 m/s max speed, gravity +20% or −20%), applied on top of the base values (rule 7).
 - **Procedural courses,** after the basic game works.
-- **Tuning against comparable times:** if courses have records, what may players tune?
 
 ## Room to change (code requirements)
 Build only what the current feature needs; these say what it must not rule out.

@@ -17,7 +17,7 @@ The order we build things in and how much effort each part gets. Each phase has 
 | 1 | **Movement base** | A player you can control, and simple momentum-keeping movement that feels good. | Player on SUCC, mouse look, debug overlay, ground movement and friction, jumping, bhop, air strafing, a settings resource, a first test course. | ~8–12 features | You play the course and the base movement feels right. Key numbers are covered by tests. |
 | 2 | **Course base** | Run a timed course from start to finish, shooting targets on the way. | See "Phase 2 order" below. | ~8–10 features | First playable: you play one timed course, restart instantly, and want to play it again. |
 | 3 | **Movement depth** | Add complex movement techs that give the movement a skill ceiling, **one at a time**. | The techs in design.md "Core: movement", bhop balance, or a new tech. | ~2–5 features per tech | Each tech feels right and passes its tests, alone and with the earlier ones, before the next one starts. |
-| 4 | **Game shell** | Someone else can start, tune and play the game without help. | Main menu, settings menu with sliders, save/load (incl. best times), presets, course select, pause, onboarding, the customisation in design.md. | ~4–6 features | A friend plays it without you explaining anything. |
+| 4 | **Game shell** | Someone else can start, tune and play the game without help. | Main menu, settings menu (aim, video, audio, cosmetics), save/load (incl. best times), presets, course select, pause, onboarding, the customisation in design.md. | ~4–6 features | A friend plays it without you explaining anything. |
 | 5 | **Content and modes** | Add **1–2 things to do** beyond single courses. | More courses, design.md "Under consideration" and arcade modes, leaderboards. | ~5–10 features per mode | Each one is fun for 5 minutes on its own. |
 | 6 | **Second pass** | Go back and deepen whatever playtests say is weakest. | Items, more weapons (laser, Rifle2), more modes, user maps/models, a visual style. | Plan each one when we get there | — |
 | 7 | **Release** | Ship it on Steam. | Polish (art, sound, UI), every shipped asset CC0 or properly licensed, export builds, Steam page, playtests, performance. Remove the `_mcp_game_helper` autoload. | ~6+ features | Release. |
@@ -53,9 +53,8 @@ Pick a phase's contents when it starts, in the Ideas chat, using what earlier ph
 
 ## Next step
 
-- **Now:** phase 2, started before the phase 1 gate. Done: #16 rifle, #17 static dummy, #18 hit feedback, #42 gates, run timer and restart, #43 targets in a run, #21 first timed course with results, #22 raw input, sensitivity and FOV, #24 PNG crosshair, #44 audit cleanup.
+- **Now:** phase 2, started before the phase 1 gate. Done: #16 rifle, #17 static dummy, #18 hit feedback, #42 gates, run timer and restart, #43 targets in a run, #21 first timed course with results, #22 raw input, sensitivity and FOV, #24 PNG crosshair, #44 audit cleanup, #45 hit contract.
 - **Phase 2 order:**
-  1. #45 hit contract: what a shot passes to a shootable and gets back, ready for shields and grenades (plan approved: `workflow/plans/045-hit-contract.md`)
-  2. #15 tuning panel, then the phase 1 gate playtest
+  1. #15 dev tuning panel (plan approved: `workflow/plans/015-tuning-panel.md`), then the phase 1 gate playtest
 - **Set aside (phase 2, order not decided):** #19 moving target. The first course uses static targets.
 - **Deferred to phase 6:** #23 laser, #26 Rifle2 and weapon switching, #27 headshots, #25 shot sound and view model.
