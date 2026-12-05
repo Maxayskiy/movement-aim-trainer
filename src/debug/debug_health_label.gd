@@ -10,6 +10,8 @@ extends Label3D
 @export var head_gap: float = 0.3
 
 var _overlay_link: DebugOverlayLink = DebugOverlayLink.new(self)
+## Health shown last. Not signal-driven: Dummy.spawn() resets health and emits nothing.
+var _last_health: float = NAN
 
 
 func _ready() -> void:
@@ -25,8 +27,9 @@ func _process(_delta: float) -> void:
 
 func _update() -> void:
 	visible = _overlay_link.panel_visible()
-	if visible and target != null:
-		text = str(ceili(target.health.health))
+	if visible and target != null and target.health.health != _last_health:
+		_last_health = target.health.health
+		text = str(ceili(_last_health))
 
 
 func _on_resized(height: float) -> void:
