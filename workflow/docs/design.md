@@ -86,7 +86,7 @@ Build only what the current feature needs; these say what it must not rule out.
 
 **Weapons, targets and levels**
 
-10. A weapon can be swapped, added, or missing for a while (the thrown gun). Anything shootable takes hits through one contract (`take_hit`), so shields can refuse or change a hit, and grenades can be detonated by a shot. Nothing blocks the player taking damage later.
+10. A weapon can be swapped, added, or missing for a while (the thrown gun). Anything that can be damaged takes hits through one contract (`take_hit` with a `Hit`), from any cause, not only shots, so shields can refuse or change a hit, and grenades can be detonated by a shot. Nothing blocks the player taking damage later.
 11. A level is geometry, targets and gates. The run (timer, penalty, results, restart) lives outside it, so courses, stage chains and modes reuse levels. A run result is plain data, so a stage chain can add results up.
 12. Level pieces work wherever they are placed (no fixed world positions), so they could be stitched together later. Any randomness takes a seed.
 

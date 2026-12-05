@@ -97,5 +97,5 @@ overlay = NodePath("../DebugOverlay")
 rifle = NodePath("../Rifle")
 respawn = NodePath("../Respawn")
 
-[node name="HitFeedback" parent="." unique_id=200100006 node_paths=PackedStringArray("rifle") instance=ExtResource("10_feedback")]
-rifle = NodePath("../Rifle")
+[node name="HitFeedback" parent="." unique_id=200100006 node_paths=PackedStringArray("player") instance=ExtResource("10_feedback")]
+player = NodePath("..")

@@ -4,13 +4,15 @@
 # <scene> is a res:// path, <frames> the physics frames to wait, <out> the PNG path.
 # Prints "SCREENSHOT PROJECT <path>", "SCREENSHOT OVERLAYS <n>", then "SCREENSHOT SAVED <path>".
 # Exits 1 (with a message on stderr) on any failure.
+# Loads the scene in _initialize, not _init: _init runs before autoloads are
+# registered, so scripts that name an autoload (HitEvents) would fail to compile.
 extends SceneTree
 
 var _frames_left: int = 0
 var _out: String = ""
 
 
-func _init() -> void:
+func _initialize() -> void:
 	var args: PackedStringArray = OS.get_cmdline_user_args()
 	if args.size() != 3:
 		_fail("expected three arguments after --: scene, frames, out")

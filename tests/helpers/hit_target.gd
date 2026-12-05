@@ -1,10 +1,10 @@
 class_name HitTarget
 extends StaticBody3D
-## Test target: a static box that records every take_hit call.
+## Test target: a static box that records the damage of every take_hit call.
 
 var hits: Array[float] = []
-## What take_hit returns.
-var result: TargetHealth.Result = TargetHealth.Result.DAMAGED
+## What take_hit writes into hit.result.
+var result: Hit.Result = Hit.Result.DAMAGED
 
 
 ## A box of the given size centred at position.
@@ -19,6 +19,10 @@ static func make(size: Vector3, position: Vector3) -> HitTarget:
 	return target
 
 
-func take_hit(damage: float) -> TargetHealth.Result:
-	hits.append(damage)
-	return result
+## Records hit.damage and writes result; dealt is the full damage unless IGNORED.
+## Keeps no reference to the Hit.
+func take_hit(hit: Hit) -> void:
+	hits.append(hit.damage)
+	hit.result = result
+	if result != Hit.Result.IGNORED:
+		hit.dealt = hit.damage

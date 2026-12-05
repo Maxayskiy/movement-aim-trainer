@@ -94,11 +94,11 @@ func test_running_counts_kills() -> void:
 	await _frames(1)
 	assert_eq(_label.text, "0/4")
 	assert_eq(_color(), _label.running_color)
-	_dummies[0].take_hit(1000.0)
+	_dummies[0].take_hit(Hit.new(1000.0))
 	await _frames(1)
 	assert_eq(_label.text, "1/4")
 	for i: int in range(1, 4):
-		_dummies[i].take_hit(1000.0)
+		_dummies[i].take_hit(Hit.new(1000.0))
 	await _frames(1)
 	assert_eq(_label.text, "4/4")
 	assert_eq(_color(), _label.running_color)
@@ -106,8 +106,8 @@ func test_running_counts_kills() -> void:
 
 func test_finished_with_misses() -> void:
 	await _do_start()
-	_dummies[0].take_hit(1000.0)
-	_dummies[1].take_hit(1000.0)
+	_dummies[0].take_hit(Hit.new(1000.0))
+	_dummies[1].take_hit(Hit.new(1000.0))
 	await _do_finish()
 	assert_eq(_label.text, "")
 	await _frames(30)
@@ -117,7 +117,7 @@ func test_finished_with_misses() -> void:
 func test_finished_none_missed() -> void:
 	await _do_start()
 	for dummy: Dummy in _dummies:
-		dummy.take_hit(1000.0)
+		dummy.take_hit(Hit.new(1000.0))
 	await _do_finish()
 	assert_eq(_label.text, "")
 

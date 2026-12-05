@@ -87,7 +87,7 @@ func _go_around() -> void:
 func _do_run(wait_ticks: int, kills: int) -> void:
 	await _do_start()
 	for i: int in kills:
-		_dummies[i].take_hit(1000.0)
+		_dummies[i].take_hit(Hit.new(1000.0))
 	await _wait(wait_ticks)
 	await _do_finish()
 

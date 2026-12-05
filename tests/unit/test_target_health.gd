@@ -16,7 +16,7 @@ func _health(delay: float = 1.0) -> TargetHealth:
 
 ## Kills a target at full health on tick t.
 func _kill(health: TargetHealth, t: int) -> void:
-	assert_eq(health.take(health.health, t), TargetHealth.Result.KILLED, "killed at %d" % t)
+	assert_eq(health.take(health.health, t), Hit.Result.KILLED, "killed at %d" % t)
 
 
 ## The first tick in from..to-1 where tick() is true, or -1.
@@ -36,10 +36,10 @@ func test_reset_is_alive_with_full_health() -> void:
 func test_four_hits_of_25_kill() -> void:
 	var health: TargetHealth = _health()
 	for expected: float in [75.0, 50.0, 25.0]:
-		assert_eq(health.take(25.0, 1), TargetHealth.Result.DAMAGED)
+		assert_eq(health.take(25.0, 1), Hit.Result.DAMAGED)
 		assert_almost_eq(health.health, expected, HEALTH_TOL)
 		assert_almost_eq(health.last_damage, 25.0, HEALTH_TOL)
-	assert_eq(health.take(25.0, 1), TargetHealth.Result.KILLED)
+	assert_eq(health.take(25.0, 1), Hit.Result.KILLED)
 	assert_almost_eq(health.health, 0.0, HEALTH_TOL)
 	assert_false(health.alive)
 	assert_almost_eq(health.last_damage, 25.0, HEALTH_TOL)
@@ -49,14 +49,14 @@ func test_overkill_counts_only_the_health_left() -> void:
 	var health: TargetHealth = _health()
 	health.take(70.0, 1)
 	assert_almost_eq(health.health, 30.0, HEALTH_TOL)
-	assert_eq(health.take(50.0, 2), TargetHealth.Result.KILLED)
+	assert_eq(health.take(50.0, 2), Hit.Result.KILLED)
 	assert_almost_eq(health.last_damage, 30.0, HEALTH_TOL)
 
 
 func test_float_damage_is_not_rounded() -> void:
 	var health: TargetHealth = _health()
 	for i: int in 3:
-		assert_eq(health.take(33.333, 1), TargetHealth.Result.DAMAGED)
+		assert_eq(health.take(33.333, 1), Hit.Result.DAMAGED)
 	assert_almost_eq(health.health, 0.001, HEALTH_TOL / 10.0)
 	assert_true(health.alive)
 
@@ -65,7 +65,7 @@ func test_zero_and_negative_damage_are_ignored() -> void:
 	var health: TargetHealth = _health()
 	health.take(10.0, 1)
 	for damage: float in [0.0, -5.0]:
-		assert_eq(health.take(damage, 2), TargetHealth.Result.IGNORED)
+		assert_eq(health.take(damage, 2), Hit.Result.IGNORED)
 		assert_almost_eq(health.health, 90.0, HEALTH_TOL)
 		assert_almost_eq(health.last_damage, 10.0, HEALTH_TOL)
 		assert_true(health.alive)
@@ -74,7 +74,7 @@ func test_zero_and_negative_damage_are_ignored() -> void:
 func test_hit_while_dead_is_ignored() -> void:
 	var health: TargetHealth = _health()
 	_kill(health, 1)
-	assert_eq(health.take(25.0, 2), TargetHealth.Result.IGNORED)
+	assert_eq(health.take(25.0, 2), Hit.Result.IGNORED)
 	assert_almost_eq(health.health, 0.0, HEALTH_TOL)
 	assert_almost_eq(health.last_damage, 100.0, HEALTH_TOL)
 	assert_false(health.alive)

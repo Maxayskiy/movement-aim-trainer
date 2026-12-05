@@ -27,6 +27,7 @@ First-person movement course game (timed courses with targets, like Titanfall 2'
 - Live config: read the config Resource every tick or frame so edits apply live. Where a clamp would warn or a setter would reset state, apply the value only when it changed (a `_last_*` cache). HUD Controls apply their layout sliders (`top_offset`, `font_size`) the same way.
 - Config default: `if config == null: config = XConfig.new()` at the top of `_ready`.
 - Debug overlay link: a node in another scene than the DebugOverlay finds it through a `DebugOverlayLink`, and shows debug visuals only while `panel_visible()` is true.
+- Hits: every cause builds a fresh `Hit` and delivers it with `HitEvents.send(target, hit)`; a receiver implements `take_hit(hit: Hit) -> void` and fills in `hit.result` and `hit.dealt`; listeners use `HitEvents.hit_resolved`, never a weapon's signal.
 
 ## Layout
 - The game: project.godot, src/ code, levels/ scenes, tests/ tests, assets/, addons/ (third-party, read-only).

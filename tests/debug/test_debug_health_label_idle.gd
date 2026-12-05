@@ -61,7 +61,7 @@ func test_a_hit_shows_the_new_health() -> void:
 	var dummy: Dummy = _setup()
 	await _frames(2)
 	_label(dummy).text = MARKER
-	dummy.take_hit(30.0)
+	dummy.take_hit(Hit.new(30.0))
 	await _frames(1)
 	assert_eq(_label(dummy).text, str(ceili(dummy.health.health)))
 
@@ -69,7 +69,7 @@ func test_a_hit_shows_the_new_health() -> void:
 func test_spawn_after_a_kill_shows_full_health() -> void:
 	var dummy: Dummy = _setup()
 	await _frames(2)
-	dummy.take_hit(dummy.health.max_health)
+	dummy.take_hit(Hit.new(dummy.health.max_health))
 	await _frames(1)
 	assert_eq(_label(dummy).text, "0", "dead")
 	dummy.spawn()
@@ -82,7 +82,7 @@ func test_first_visible_frame_shows_the_current_health() -> void:
 	await _frames(2)
 	_set_panel(false)
 	await _frames(1)
-	dummy.take_hit(30.0)
+	dummy.take_hit(Hit.new(30.0))
 	await _frames(2)
 	_set_panel(true)
 	await _frames(1)

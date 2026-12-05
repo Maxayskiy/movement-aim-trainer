@@ -3,10 +3,12 @@
 # The list file holds one res:// path per line. Prints "TYPECHECK BAD <path>" per
 # script that fails to compile, then "TYPECHECK DONE checked=<n> bad=<m>".
 # Exits 1 if any script failed, else 0. Godot prints each compile error to stderr.
+# Compiles in _initialize, not _init: _init runs before autoloads are registered,
+# so a script that names an autoload (HitEvents) would fail "Identifier not found".
 extends SceneTree
 
 
-func _init() -> void:
+func _initialize() -> void:
 	var args: PackedStringArray = OS.get_cmdline_user_args()
 	if args.size() != 1:
 		printerr("typecheck_all.gd: expected one argument after --: the list file")

@@ -3,8 +3,6 @@ extends RefCounted
 ## Health, damage, death and respawn of one target. Pure logic: the caller
 ## passes the physics tick number. Ticks are exact, so tests need no scene.
 
-enum Result { IGNORED, DAMAGED, KILLED }
-
 const MIN_MAX_HEALTH: float = 1.0
 
 var ticks_per_second: int = 128
@@ -47,17 +45,17 @@ func reset() -> void:
 
 
 ## A hit of damage on tick t.
-func take(damage: float, t: int) -> Result:
+func take(damage: float, t: int) -> Hit.Result:
 	if not _alive or damage <= 0.0:
-		return Result.IGNORED
+		return Hit.Result.IGNORED
 	_last_damage = minf(damage, _health)
 	_health -= _last_damage
 	if _health > 0.0:
-		return Result.DAMAGED
+		return Hit.Result.DAMAGED
 	_health = 0.0
 	_alive = false
 	_respawn_tick = t + maxi(1, roundi(respawn_delay * float(ticks_per_second)))
-	return Result.KILLED
+	return Hit.Result.KILLED
 
 
 ## True exactly once: on the first tick at or after the respawn tick.

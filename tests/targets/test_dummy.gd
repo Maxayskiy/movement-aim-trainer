@@ -246,7 +246,7 @@ func test_held_shot_on_the_respawn_tick_hits_the_dummy() -> void:
 
 func test_player_respawn_leaves_dummies_alone() -> void:
 	await _standard_setup()
-	_dummy.take_hit(50.0)
+	_dummy.take_hit(Hit.new(50.0))
 	(_player.get_node("Respawn") as PlayerRespawn).respawn()
 	await _ticks(2)
 	assert_almost_eq(_dummy.health.health, 50.0, HEALTH_TOL)
@@ -274,7 +274,7 @@ func test_respawn_pushes_the_player_out() -> void:
 	var feet: Vector3 = Vector3(0.0, 0.0, -5.0)
 	var dummy: Dummy = _add_dummy(feet, config)
 	await _ticks(1)
-	dummy.take_hit(100.0)
+	dummy.take_hit(Hit.new(100.0))
 	assert_false(dummy.health.alive, "killed")
 	_spawn_player(feet + Vector3(0.0, 0.01, 0.0))
 	assert_true(await _rig.settle(), "player settles")
@@ -337,7 +337,7 @@ func test_max_health_live() -> void:
 	var config: DummyConfig = _config()
 	var dummy: Dummy = _add_dummy(Vector3(0.0, 0.0, -10.0), config)
 	await _ticks(1)
-	dummy.take_hit(20.0)
+	dummy.take_hit(Hit.new(20.0))
 	config.max_health = 50.0
 	await _ticks(1)
 	assert_almost_eq(dummy.health.health, 50.0, HEALTH_TOL)
@@ -350,7 +350,7 @@ func test_delay_live() -> void:
 	config.respawn_delay = 0.5
 	await _ticks(1)
 	var kill_tick: int = Engine.get_physics_frames()
-	dummy.take_hit(100.0)
+	dummy.take_hit(Hit.new(100.0))
 	await _wait_respawn(TPS)
 	var respawned: Array[Array] = _events_named("respawned")
 	assert_eq(respawned.size(), 1)
@@ -386,10 +386,10 @@ func test_label_with_panel_visible() -> void:
 	await _ticks(1)
 	assert_true(_label(_dummy).visible)
 	assert_eq(_label(_dummy).text, "100")
-	_dummy.take_hit(25.0)
+	_dummy.take_hit(Hit.new(25.0))
 	await _ticks(1)
 	assert_eq(_label(_dummy).text, "75")
-	_dummy.take_hit(74.6)
+	_dummy.take_hit(Hit.new(74.6))
 	await _ticks(1)
 	assert_almost_eq(_dummy.health.health, 0.4, HEALTH_TOL)
 	assert_eq(_label(_dummy).text, "1")

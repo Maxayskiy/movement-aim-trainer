@@ -18,6 +18,7 @@ run/max_fps=240
 [autoload]
 
 _mcp_game_helper="*res://addons/godot_ai/runtime/game_helper.gd"
+HitEvents="*res://src/hits/hit_events.gd"
 
 [debug]
 
