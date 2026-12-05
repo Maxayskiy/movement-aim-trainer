@@ -1,0 +1,112 @@
+[gd_resource type="Resource" script_class="TuningList" format=3]
+
+[ext_resource type="Script" path="res://src/debug/tuning_list.gd" id="1_list"]
+[ext_resource type="Script" path="res://src/debug/tuning_entry.gd" id="2_entry"]
+
+[sub_resource type="Resource" id="Resource_1"]
+script = ExtResource("2_entry")
+property = &"gravity"
+label = "Gravity"
+unit = 3
+min_value = 200.0
+max_value = 2000.0
+step = 10.0
+
+[sub_resource type="Resource" id="Resource_2"]
+script = ExtResource("2_entry")
+property = &"jump_height"
+label = "Jump height"
+unit = 1
+min_value = 10.0
+max_value = 120.0
+step = 1.0
+
+[sub_resource type="Resource" id="Resource_3"]
+script = ExtResource("2_entry")
+property = &"bhop_buffered_jump"
+label = "Buffered jump"
+
+[sub_resource type="Resource" id="Resource_4"]
+script = ExtResource("2_entry")
+property = &"acceleration"
+label = "Ground accel"
+min_value = 1.0
+max_value = 20.0
+step = 0.5
+
+[sub_resource type="Resource" id="Resource_5"]
+script = ExtResource("2_entry")
+property = &"friction"
+label = "Friction"
+min_value = 0.0
+max_value = 12.0
+step = 0.1
+
+[sub_resource type="Resource" id="Resource_6"]
+script = ExtResource("2_entry")
+property = &"stop_speed"
+label = "Stop speed"
+unit = 2
+min_value = 0.0
+max_value = 300.0
+step = 1.0
+
+[sub_resource type="Resource" id="Resource_7"]
+script = ExtResource("2_entry")
+property = &"max_speed"
+label = "Max speed"
+unit = 2
+min_value = 100.0
+max_value = 1000.0
+step = 5.0
+
+[sub_resource type="Resource" id="Resource_8"]
+script = ExtResource("2_entry")
+property = &"air_acceleration"
+label = "Air accel"
+min_value = 0.0
+max_value = 500.0
+step = 5.0
+
+[sub_resource type="Resource" id="Resource_9"]
+script = ExtResource("2_entry")
+property = &"max_air_speed"
+label = "Max air speed"
+unit = 2
+min_value = 0.0
+max_value = 100.0
+step = 1.0
+
+[sub_resource type="Resource" id="Resource_10"]
+script = ExtResource("2_entry")
+property = &"enforce_max_velocity"
+label = "Cap velocity"
+
+[sub_resource type="Resource" id="Resource_11"]
+script = ExtResource("2_entry")
+property = &"max_velocity"
+label = "Velocity cap"
+unit = 2
+min_value = 500.0
+max_value = 10000.0
+step = 100.0
+
+[sub_resource type="Resource" id="Resource_12"]
+script = ExtResource("2_entry")
+property = &"crouch_speed_modifier"
+label = "Crouch speed ×"
+min_value = 0.1
+max_value = 1.0
+step = 0.01
+
+[sub_resource type="Resource" id="Resource_13"]
+script = ExtResource("2_entry")
+property = &"sprint_speed_modifier"
+label = "Sprint speed ×"
+min_value = 1.0
+max_value = 3.0
+step = 0.05
+
+[resource]
+script = ExtResource("1_list")
+entries = Array[ExtResource("2_entry")]([SubResource("Resource_1"), SubResource("Resource_2"), SubResource("Resource_3"), SubResource("Resource_4"), SubResource("Resource_5"), SubResource("Resource_6"), SubResource("Resource_7"), SubResource("Resource_8"), SubResource("Resource_9"), SubResource("Resource_10"), SubResource("Resource_11"), SubResource("Resource_12"), SubResource("Resource_13")])
