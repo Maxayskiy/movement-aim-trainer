@@ -53,10 +53,9 @@ Pick a phase's contents when it starts, in the Ideas chat, using what earlier ph
 
 ## Next step
 
-- **Now:** phase 2, started before the phase 1 gate. Done: #16 rifle, #17 static dummy, #18 hit feedback, #42 gates, run timer and restart, #43 targets in a run, #21 first timed course with results, #22 raw input, sensitivity and FOV, #24 PNG crosshair.
+- **Now:** phase 2, started before the phase 1 gate. Done: #16 rifle, #17 static dummy, #18 hit feedback, #42 gates, run timer and restart, #43 targets in a run, #21 first timed course with results, #22 raw input, sensitivity and FOV, #24 PNG crosshair, #44 audit cleanup.
 - **Phase 2 order:**
-  1. #44 audit cleanup (plan approved: `workflow/plans/044-audit-cleanup.md`)
-  2. Target contract and weapon prep: `take_hit` results beyond health (shields, grenades), detachable rifle (gun throw) (new issue)
-  3. #15 tuning panel, then the phase 1 gate playtest
+  1. Target contract and weapon prep: `take_hit` results beyond health (shields, grenades), detachable rifle (gun throw) (new issue)
+  2. #15 tuning panel, then the phase 1 gate playtest
 - **Set aside (phase 2, order not decided):** #19 moving target. The first course uses static targets.
 - **Deferred to phase 6:** #23 laser, #26 Rifle2 and weapon switching, #27 headshots, #25 shot sound and view model.
