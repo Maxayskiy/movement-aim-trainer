@@ -33,7 +33,7 @@ Every plan follows "Room to change" in design.md.
 - **Phase 2:** targets, weapons, gates and the run follow rules 8–12. Nothing item-specific or stage-chain-specific gets built. The first course uses current movement only; expect to rebuild it as phase 3 techs arrive.
 - **Start of phase 3:** the first tech brings `player.gd` and only the shared parts it needs. Suggested first tech: the down dash, because it is the least proven and tests contact handling (rule 4) against surfing. Try it rough in a grey box first.
 - **Surface kinds** (hard and surfable) come with the first tech that needs them, probably the down dash. Wall run and surfing both depend on it. This likely means copying SUCC into `src/`, because SUCC decides what is surfable by angle alone.
-- **Grapple:** the gun throw needs the rifle to be detachable first (rule 10).
+- **Grapple:** the gun throw's first step makes the rifle detachable (rule 10). It was taken out of the phase 2 hit contract on purpose: the gun throw's open questions decide its shape.
 - **Down dash and grapple** need the exact collision normal: use `move_and_collide`, not only `move_and_slide`.
 - **Second tech:** pick one that stresses the shared parts differently (sliding or wall run), and fix the structure then, while only two techs depend on it.
 
@@ -55,7 +55,7 @@ Pick a phase's contents when it starts, in the Ideas chat, using what earlier ph
 
 - **Now:** phase 2, started before the phase 1 gate. Done: #16 rifle, #17 static dummy, #18 hit feedback, #42 gates, run timer and restart, #43 targets in a run, #21 first timed course with results, #22 raw input, sensitivity and FOV, #24 PNG crosshair, #44 audit cleanup.
 - **Phase 2 order:**
-  1. Target contract and weapon prep: `take_hit` results beyond health (shields, grenades), detachable rifle (gun throw) (new issue)
+  1. #45 hit contract: what a shot passes to a shootable and gets back, ready for shields and grenades (plan approved: `workflow/plans/045-hit-contract.md`)
   2. #15 tuning panel, then the phase 1 gate playtest
 - **Set aside (phase 2, order not decided):** #19 moving target. The first course uses static targets.
 - **Deferred to phase 6:** #23 laser, #26 Rifle2 and weapon switching, #27 headshots, #25 shot sound and view model.
