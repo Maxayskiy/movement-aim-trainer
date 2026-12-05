@@ -26,7 +26,12 @@ var _last_top_offset: float = NAN
 var _last_width: float = NAN
 var _last_font_size: int = -1
 var _last_background: Color = Color(0.0, 0.0, 0.0, 0.0)
-var _last_colors: Array[Color] = []
+var _last_text_color: Color = Color(NAN, NAN, NAN, NAN)
+var _last_better_color: Color = Color(NAN, NAN, NAN, NAN)
+var _last_worse_color: Color = Color(NAN, NAN, NAN, NAN)
+var _last_new_best_color: Color = Color(NAN, NAN, NAN, NAN)
+## Set by _rebuild: _delta_negative may have changed, so the next style pass runs.
+var _style_dirty: bool = true
 var _delta_negative: bool = false
 
 @onready var _time: Label = $Lines/Time
@@ -81,7 +86,7 @@ func _rebuild(summary: RunSummary) -> void:
 	_delta_negative = summary.has_previous_best() and summary.delta_ticks() < 0
 	_new_best.visible = summary.is_new_best
 	_new_best.text = "NEW BEST"
-	_last_colors.clear()
+	_style_dirty = true
 
 
 func _apply_layout() -> void:
@@ -103,10 +108,19 @@ func _apply_style() -> void:
 	if background_color != _last_background:
 		_last_background = background_color
 		_style.bg_color = background_color
-	var colors: Array[Color] = [text_color, better_color, worse_color, new_best_color]
-	if colors == _last_colors:
+	if (
+		not _style_dirty
+		and text_color == _last_text_color
+		and better_color == _last_better_color
+		and worse_color == _last_worse_color
+		and new_best_color == _last_new_best_color
+	):
 		return
-	_last_colors = colors
+	_style_dirty = false
+	_last_text_color = text_color
+	_last_better_color = better_color
+	_last_worse_color = worse_color
+	_last_new_best_color = new_best_color
 	for label: Label in [_time, _penalty, _final, _best]:
 		label.add_theme_color_override("font_color", text_color)
 	_delta.add_theme_color_override("font_color", better_color if _delta_negative else worse_color)
