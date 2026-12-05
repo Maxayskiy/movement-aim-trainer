@@ -81,7 +81,9 @@ func test_dummy_without_a_label() -> void:
 	dummy.died.connect(func() -> void: log.append("died"))
 	dummy.respawned.connect(func() -> void: log.append("respawned"))
 	await _ticks(1)
-	assert_eq(dummy.take_hit(100.0), TargetHealth.Result.KILLED)
+	var hit := Hit.new(100.0)
+	dummy.take_hit(hit)
+	assert_eq(hit.result, Hit.Result.KILLED)
 	for i: int in Engine.physics_ticks_per_second:
 		await get_tree().physics_frame
 	await get_tree().process_frame

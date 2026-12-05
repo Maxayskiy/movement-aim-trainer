@@ -32,7 +32,7 @@ func _collision_disabled() -> bool:
 
 func test_unowned_still_respawns() -> void:
 	assert_false(_dummy.run_owned, "run_owned defaults to false")
-	_dummy.take_hit(1000.0)
+	_dummy.take_hit(Hit.new(1000.0))
 	assert_false(_dummy.visible, "hidden when killed")
 	await _ticks(TPS)
 	assert_signal_emit_count(_dummy, "respawned", 1)
@@ -43,7 +43,7 @@ func test_unowned_still_respawns() -> void:
 
 func test_run_owned_stays_dead() -> void:
 	_dummy.run_owned = true
-	_dummy.take_hit(1000.0)
+	_dummy.take_hit(Hit.new(1000.0))
 	await _ticks(300)
 	assert_false(_dummy.visible)
 	assert_true(_collision_disabled())
@@ -64,7 +64,7 @@ func test_despawn_live_dummy() -> void:
 
 func test_spawn_after_kill() -> void:
 	_dummy.run_owned = true
-	_dummy.take_hit(1000.0)
+	_dummy.take_hit(Hit.new(1000.0))
 	await _ticks(2)
 	_dummy.spawn()
 	assert_true(_dummy.visible)
@@ -76,7 +76,7 @@ func test_spawn_after_kill() -> void:
 
 func test_spawn_heals() -> void:
 	_dummy.run_owned = true
-	_dummy.take_hit(40.0)
+	_dummy.take_hit(Hit.new(40.0))
 	assert_almost_eq(_dummy.health.health, 60.0, HEALTH_TOL)
 	_dummy.spawn()
 	assert_almost_eq(_dummy.health.health, 100.0, HEALTH_TOL)

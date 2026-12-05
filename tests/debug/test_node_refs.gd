@@ -16,5 +16,5 @@ func test_player_scene_exports() -> void:
 	assert_same(markers.overlay, overlay, "HitMarkers.overlay")
 	assert_same(markers.rifle, rifle, "HitMarkers.rifle")
 	assert_same(markers.respawn, respawn, "HitMarkers.respawn")
-	assert_same(feedback.rifle, rifle, "HitFeedback.rifle")
+	assert_same(feedback.player, player, "HitFeedback.player")
 	assert_same(overlay.respawn, respawn, "DebugOverlay.respawn")

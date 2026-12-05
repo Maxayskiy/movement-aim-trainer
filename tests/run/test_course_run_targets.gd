@@ -115,8 +115,8 @@ func test_start_spawns_before_signal() -> void:
 
 func test_finish_with_misses() -> void:
 	await _do_start()
-	_dummies[0].take_hit(1000.0)
-	_dummies[2].take_hit(1000.0)
+	_dummies[0].take_hit(Hit.new(1000.0))
+	_dummies[2].take_hit(Hit.new(1000.0))
 	await _wait(10)
 	await _do_finish()
 	assert_signal_emit_count(_run, "run_finished", 1)
@@ -131,8 +131,8 @@ func test_finish_with_misses() -> void:
 
 func test_penalty_slider_read_at_finish() -> void:
 	await _do_start()
-	_dummies[0].take_hit(1000.0)
-	_dummies[1].take_hit(1000.0)
+	_dummies[0].take_hit(Hit.new(1000.0))
+	_dummies[1].take_hit(Hit.new(1000.0))
 	_run.miss_penalty_seconds = 1.0
 	await _do_finish()
 	assert_eq(_result().penalty_ticks, 256)
@@ -141,7 +141,7 @@ func test_penalty_slider_read_at_finish() -> void:
 func test_all_killed_still_needs_finish() -> void:
 	await _do_start()
 	for dummy: Dummy in _dummies:
-		dummy.take_hit(1000.0)
+		dummy.take_hit(Hit.new(1000.0))
 	await _wait(5)
 	assert_eq(_run.clock.state, RunClock.State.RUNNING)
 	assert_signal_not_emitted(_run, "run_finished")
@@ -158,10 +158,10 @@ func test_kill_on_finish_tick() -> void:
 	rifle.free()
 	await _do_start()
 	for i: int in TARGET_COUNT - 1:
-		_dummies[i].take_hit(1000.0)
+		_dummies[i].take_hit(Hit.new(1000.0))
 	await _move(FINISH_Z + 1.0)
 	# Same physics frame: the last kill, then the finish crossing.
-	_dummies[TARGET_COUNT - 1].take_hit(1000.0)
+	_dummies[TARGET_COUNT - 1].take_hit(Hit.new(1000.0))
 	await _move(FINISH_Z - 1.0)
 	assert_signal_emit_count(_run, "run_finished", 1)
 	assert_eq(_result().targets_killed, 4)
@@ -170,7 +170,7 @@ func test_kill_on_finish_tick() -> void:
 
 func test_restart_brings_targets_back() -> void:
 	await _do_start()
-	_dummies[1].take_hit(1000.0)
+	_dummies[1].take_hit(Hit.new(1000.0))
 	await _wait(5)
 	# Back around the gate, outside its rectangle, then forward again.
 	await _move(-1.0, 10.0)

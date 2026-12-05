@@ -1,7 +1,8 @@
 class_name Dummy
 extends StaticBody3D
-## A static capsule target. Rifle shots call take_hit. At 0 health it hides,
-## stops colliding and comes back after the config's respawn delay.
+## A static capsule target. It takes hits from any cause through take_hit (the
+## hit contract, see Hit). At 0 health it hides, stops colliding and comes back
+## after the config's respawn delay.
 ## Its origin is at its feet. Health logic is in TargetHealth.
 ## A run-owned dummy (set by RunTargets) never respawns by itself: the run
 ## calls spawn() and despawn().
@@ -58,17 +59,20 @@ func _ready() -> void:
 	health.reset()
 
 
-## A rifle hit. Returns what it did: IGNORED (dead, or damage <= 0), DAMAGED or KILLED.
-func take_hit(damage: float) -> TargetHealth.Result:
-	var result: TargetHealth.Result = health.take(damage, Engine.get_physics_frames())
-	if result == TargetHealth.Result.IGNORED:
-		return result
+## A hit from any cause. Writes hit.result: IGNORED (dead, or damage <= 0),
+## DAMAGED or KILLED; and hit.dealt: the damage that counted (0 when IGNORED).
+func take_hit(hit: Hit) -> void:
+	var result: Hit.Result = health.take(hit.damage, Engine.get_physics_frames())
+	hit.result = result
+	if result == Hit.Result.IGNORED:
+		hit.dealt = 0.0
+		return
+	hit.dealt = health.last_damage
 	damaged.emit(health.last_damage, health.health)
-	if result == TargetHealth.Result.KILLED:
+	if result == Hit.Result.KILLED:
 		visible = false
 		_collision.disabled = true
 		died.emit()
-	return result
 
 
 func _physics_process(_delta: float) -> void:

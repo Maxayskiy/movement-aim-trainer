@@ -59,8 +59,8 @@ func _move(z: float, x: float = 0.0) -> void:
 func test_finish_shows_final_time() -> void:
 	await _move(1.0)
 	await _move(-1.0)
-	_dummies[0].take_hit(1000.0)
-	_dummies[1].take_hit(1000.0)
+	_dummies[0].take_hit(Hit.new(1000.0))
+	_dummies[1].take_hit(Hit.new(1000.0))
 	for i: int in 20:
 		await get_tree().physics_frame
 	await _move(FINISH_Z + 1.0)

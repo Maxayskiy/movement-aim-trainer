@@ -45,18 +45,18 @@ func test_spawn_all() -> void:
 
 func test_kill_counts_once() -> void:
 	_targets.spawn_all()
-	_dummies[0].take_hit(1000.0)
+	_dummies[0].take_hit(Hit.new(1000.0))
 	assert_eq(_targets.killed, 1)
 	assert_signal_emit_count(_targets, "kills_changed", 2)
 	assert_signal_emitted_with_parameters(_targets, "kills_changed", [1, 3])
-	_dummies[0].take_hit(1000.0)
+	_dummies[0].take_hit(Hit.new(1000.0))
 	assert_eq(_targets.killed, 1, "a dead target ignores hits")
 	assert_signal_emit_count(_targets, "kills_changed", 2)
 
 
 func test_despawn_keeps_count_until_spawn() -> void:
 	_targets.spawn_all()
-	_dummies[1].take_hit(1000.0)
+	_dummies[1].take_hit(Hit.new(1000.0))
 	_targets.despawn_all()
 	for dummy: Dummy in _dummies:
 		assert_false(dummy.visible)
