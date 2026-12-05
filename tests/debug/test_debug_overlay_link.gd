@@ -86,11 +86,19 @@ func test_panel_visible_follows_the_panel() -> void:
 func test_freeing_the_whole_scene_raises_no_error() -> void:
 	var scene: Node3D = Node3D.new()
 	_rig.add_child(scene)
+	# Player first, host second: siblings exit in reverse order, so the host
+	# leaves the tree before the overlay does.
+	var player: Node = PLAYER_SCENE.instantiate()
+	scene.add_child(player)
 	var link: DebugOverlayLink = _host_with_link(scene)
-	scene.add_child(PLAYER_SCENE.instantiate())
+	var host: Node = scene.get_child(scene.get_child_count() - 1)
 	await _ticks(1)
 	assert_not_null(link.overlay, "found before the free")
+	var exits: Array[String] = []
+	host.tree_exiting.connect(func() -> void: exits.append("host"))
+	link.overlay.tree_exiting.connect(func() -> void: exits.append("overlay"))
 	scene.free()
+	assert_eq(exits, ["host", "overlay"] as Array[String], "host leaves before the overlay")
 	await _ticks(1)
 	assert_engine_error_count(0, "no script error while the scene is freed")
 	assert_null(link.overlay)
