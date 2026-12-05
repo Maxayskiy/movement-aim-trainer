@@ -3,7 +3,7 @@ extends CanvasLayer
 ## Developer overlay: a speedometer under the crosshair and a debug panel toggled with F3.
 ## Reads its parent SUCC through SUCC's public API.
 
-## Dummy health labels find the overlay through this group: they're in another scene.
+## Debug labels and gates find the overlay through this group: they're in another scene.
 const GROUP: StringName = &"debug_overlay"
 const NO_VALUE: String = "—"
 const KEY_LIT_ALPHA: float = 1.0

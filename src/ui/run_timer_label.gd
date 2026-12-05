@@ -13,7 +13,7 @@ extends Label
 @export var idle_color: Color = Color(0.6, 0.6, 0.6, 1.0)
 ## Running: brighter grey, not quite white.
 @export var running_color: Color = Color(0.85, 0.85, 0.85, 1.0)
-## Finished: a placeholder until #20.
+## Finished: the final time's colour.
 @export var finished_color: Color = Color(1.0, 1.0, 1.0, 1.0)
 
 var _last_top_offset: float = NAN
