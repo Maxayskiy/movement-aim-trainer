@@ -29,17 +29,14 @@ func _process(_delta: float) -> void:
 
 func _update() -> void:
 	var new_text: String = ""
-	var color: Color = running_color
-	if run != null:
-		match run.clock.state:
-			RunClock.State.RUNNING:
-				new_text = _running_text()
+	if run != null and run.clock.state == RunClock.State.RUNNING:
+		new_text = _running_text()
 	if new_text != _last_text:
 		_last_text = new_text
 		text = new_text
-	if color != _last_color:
-		_last_color = color
-		add_theme_color_override("font_color", color)
+	if running_color != _last_color:
+		_last_color = running_color
+		add_theme_color_override("font_color", running_color)
 	_apply_layout()
 
 
