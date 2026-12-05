@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/ui/crosshair.gd" id="1_cross"]
+[ext_resource type="Texture2D" uid="uid://dxeaw8ax6k27o" path="res://assets/ui/crosshair.png" id="2_tex"]
+
+[node name="Crosshair" type="Control"]
+texture_filter = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_cross")
+texture = ExtResource("2_tex")

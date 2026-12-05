@@ -23,6 +23,7 @@
 [ext_resource type="Script" uid="uid://j1e31h8c0r30" path="res://src/ui/run_kills_label.gd" id="kills"]
 [ext_resource type="Script" path="res://src/run/run_results.gd" id="results"]
 [ext_resource type="PackedScene" path="res://src/ui/run_results_panel.tscn" id="results_panel"]
+[ext_resource type="PackedScene" path="res://src/ui/crosshair.tscn" id="crosshair"]
 
 [sub_resource type="ProceduralSkyMaterial" id="Sky_Mat"]
 sky_top_color = Color(0.13, 0.18, 0.28, 1)
@@ -877,22 +878,7 @@ grow_vertical = 2
 mouse_filter = 2
 theme = ExtResource("theme")
 
-[node name="Crosshair" type="Label" parent="UI/HUD" unique_id=186834315]
-layout_mode = 0
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -15.0
-offset_top = -15.0
-offset_right = 17.0
-offset_bottom = 13.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_type_variation = &"HUDCrosshair"
-text = "+"
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="Crosshair" parent="UI/HUD" unique_id=186834315 instance=ExtResource("crosshair")]
 
 [node name="RunTimer" type="Label" parent="UI/HUD" unique_id=1730042005 node_paths=PackedStringArray("run")]
 layout_mode = 1
