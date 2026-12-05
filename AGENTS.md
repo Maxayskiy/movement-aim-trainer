@@ -24,7 +24,7 @@ First-person movement course game (timed courses with targets, like Titanfall 2'
 - Parent must be SUCC: `get_parent() as SUCC`; if null, `push_error` and switch off this script's callbacks. Write it inline in each script; no shared helper.
 - Node references in src/: reach a sibling or any other node in the same scene through a typed `@export` node variable set in the .tscn, never `get_node`/`get_node_or_null` with a name string. `$Child` for a script's own child nodes is fine. A node in another scene: a group (like `DebugOverlay.GROUP`).
 - Pure logic: logic that needs no scene goes in a `RefCounted` class that takes the tick or time from its caller (like `FireTimer`, `TargetHealth`), so its tests need no scene.
-- Live config: read the config Resource every tick or frame so edits apply live. Where a clamp would warn or a setter would reset state, apply the value only when it changed (a `_last_*` cache).
+- Live config: read the config Resource every tick or frame so edits apply live. Where a clamp would warn or a setter would reset state, apply the value only when it changed (a `_last_*` cache). HUD Controls apply their layout sliders (`top_offset`, `font_size`) the same way.
 - Config default: `if config == null: config = XConfig.new()` at the top of `_ready`.
 
 ## Layout
